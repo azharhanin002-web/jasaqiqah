@@ -96,7 +96,7 @@ const getYouTubeThumbnail = (url: string) => {
 async function getPostData(slug: string) {
   const query = groq`{
     "post": *[_type == "post" && slug.current == $slug][0] {
-      title, publishedAt, body, excerpt, views, youtubeUrl,
+      title, publishedAt, _updatedAt, body, excerpt, views, youtubeUrl,
       "mainImage": mainImage { asset, alt, caption },
       "authorName": author->name,
     },
@@ -119,15 +119,32 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const ytThumb = data.post.youtubeUrl ? getYouTubeThumbnail(data.post.youtubeUrl) : null;
   const ogImage = data.post.mainImage ? urlFor(data.post.mainImage).url() : ytThumb;
   
+  const url = `https://www.jasaqiqah.my.id/blog/${resolvedParams.slug}`;
+
   return {
-    title: `${data.post.title} - Farhan Aqiqah`,
+    // Brand " | Farhan Aqiqah" ditambahkan otomatis oleh title.template di layout.tsx,
+    // jadi JANGAN ditulis lagi di sini (sebelumnya jadi "... - Farhan Aqiqah | Farhan Aqiqah").
+    title: data.post.title,
     description: data.post.excerpt,
+    // Canonical per artikel. Tanpa ini, artikel mewarisi canonical "/" dari layout.tsx.
+    alternates: { canonical: url },
     openGraph: {
       title: data.post.title,
       description: data.post.excerpt,
-      url: `https://jasaqiqah.my.id/blog/${resolvedParams.slug}`,
+      url,
+      siteName: "Farhan Aqiqah",
+      locale: "id_ID",
       images: ogImage ? [{ url: ogImage }] : [],
       type: "article",
+      publishedTime: data.post.publishedAt,
+      modifiedTime: data.post._updatedAt,
+      authors: data.post.authorName ? [data.post.authorName] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: data.post.title,
+      description: data.post.excerpt,
+      images: ogImage ? [ogImage] : undefined,
     },
   };
 }
@@ -142,9 +159,46 @@ export default async function BlogDetailPage({ params }: PageProps) {
   const youtubeId = post.youtubeUrl ? getYouTubeId(post.youtubeUrl) : null;
   const readingTime = calculateReadingTime(post.body);
 
+  // --- STRUCTURED DATA: BlogPosting + BreadcrumbList ---
+  const articleUrl = `https://www.jasaqiqah.my.id/blog/${resolvedParams.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${articleUrl}#article`,
+        headline: post.title,
+        description: post.excerpt,
+        image: post.mainImage ? urlFor(post.mainImage).url() : undefined,
+        datePublished: post.publishedAt,
+        dateModified: post._updatedAt || post.publishedAt,
+        author: { "@type": "Person", name: post.authorName || "Farhan Aqiqah" },
+        publisher: {
+          "@type": "Organization",
+          name: "Farhan Aqiqah",
+          logo: { "@type": "ImageObject", url: "https://www.jasaqiqah.my.id/images/logo-farhan.png" },
+        },
+        mainEntityOfPage: articleUrl,
+        inLanguage: "id-ID",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Beranda", item: "https://www.jasaqiqah.my.id" },
+          { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.jasaqiqah.my.id/blog" },
+          { "@type": "ListItem", position: 3, name: post.title, item: articleUrl },
+        ],
+      },
+    ],
+  };
+
   return (
-    <main className="w-full bg-white min-h-screen pb-24">
+    <div className="w-full bg-white min-h-screen pb-24">
       <ViewTracker slug={resolvedParams.slug} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       
       {/* 1. HERO HEADER */}
       <section className="relative pt-40 pb-20 bg-primary overflow-hidden">
@@ -301,6 +355,6 @@ export default async function BlogDetailPage({ params }: PageProps) {
           </aside>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

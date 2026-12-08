@@ -2,8 +2,8 @@ import { MetadataRoute } from 'next';
 import { client } from "@/sanity/lib/client";
 import { groq } from "next-sanity";
 
-// Maksa agar file ini selalu di-generate ulang
-export const revalidate = 0; 
+// Di-generate ulang tiap 1 jam (cukup, dan tidak membebani Sanity di setiap crawl)
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.jasaqiqah.my.id';
@@ -19,10 +19,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   return [
-    { url: baseUrl, lastModified: new Date(), changeFrequency: 'daily', priority: 1 },
-    { url: `${baseUrl}/aqiqah-purwokerto`, lastModified: new Date(), priority: 0.9 },
-    { url: `${baseUrl}/aqiqah-banyumas`, lastModified: new Date(), priority: 0.9 },
-    { url: `${baseUrl}/aqiqah-purbalingga`, lastModified: new Date(), priority: 0.9 },
+    // lastModified sengaja tidak diisi untuk halaman statis: new Date() membuat semua halaman
+    // tampak "baru diubah" tiap saat, sehingga Google belajar mengabaikan sinyal ini.
+    { url: baseUrl, priority: 1 },
+    { url: `${baseUrl}/blog`, priority: 0.8 },
+    { url: `${baseUrl}/kontak`, priority: 0.5 },
+    // PASTIKAN tiga halaman landing ini benar-benar ada (tidak 404). Hapus yang belum ada.
+    { url: `${baseUrl}/aqiqah-purwokerto`, priority: 0.9 },
+    { url: `${baseUrl}/aqiqah-banyumas`, priority: 0.9 },
+    { url: `${baseUrl}/aqiqah-purbalingga`, priority: 0.9 },
     ...blogEntries,
   ];
 }

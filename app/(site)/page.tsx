@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import Gallery from "@/components/Gallery";
@@ -16,7 +15,7 @@ import { groq } from "next-sanity";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.jasaqiqah.my.id"),
 
-  title: "Jasa Aqiqah Purwokerto & Banyumas Terpercaya | Paket Aqiqah Lengkap, Murah & Gratis Antar - Farhan Aqiqah",
+  title: "Jasa Aqiqah Purwokerto & Banyumas | Paket Murah, Gratis Antar",
 
   description: "Jasa aqiqah Purwokerto & Banyumas terpercaya. Paket lengkap, harga murah, gratis antar, masakan lezat & sesuai syariat. Pesan mudah, konsultasi gratis via WhatsApp sekarang.",
 
@@ -127,7 +126,7 @@ const hargaBetina = [
 ];
 
 export default async function Home() {
-  const { posts, testimonials, gallery, ratingStats } = await getData();
+  const { posts, testimonials, gallery } = await getData();
 
   // --- STRUKTUR DATA (JSON-LD) UNTUK DOMINASI SEARCH ENGINE ---
   const jsonLd = {
@@ -138,14 +137,16 @@ export default async function Home() {
         "@id": "https://www.jasaqiqah.my.id/#organization",
         "name": "Farhan Aqiqah",
         "image": "https://www.jasaqiqah.my.id/images/kantor.jpg",
+        "logo": "https://www.jasaqiqah.my.id/images/logo-farhan.png",
         "description": "Layanan jasa aqiqah Purwokerto & Banyumas terbaik. Masakan lezat, profesional, praktis, dan sesuai syariat.",
         "url": "https://www.jasaqiqah.my.id",
         "telephone": "+62895324383400", // Sesuai permintaan Abah, nomor tidak berubah
         "priceRange": "Rp1.700.000 - Rp3.500.000",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Jl. Lesanpura No. 17 RT 01/01 Karangklesem",
+          "streetAddress": "Jl. Lesanpura No. 17, Kalibiru, Karangklesem",
           "addressLocality": "Purwokerto Selatan",
+          "postalCode": "53145",
           "addressRegion": "Jawa Tengah",
           "addressCountry": "ID"
         },
@@ -154,13 +155,15 @@ export default async function Home() {
           "latitude": -7.4244,
           "longitude": 109.2303
         },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": ratingStats.avgRating,
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingCount": ratingStats.totalReviews.toString()
-        }
+        // aggregateRating DIHAPUS: nilai 4.9 sebelumnya hardcode dan dihitung dari testimoni milik sendiri.
+        // Google menganggap review "self-serving" bermasalah. Tambahkan lagi hanya jika berasal dari
+        // ulasan asli yang bisa diverifikasi (mis. Google Maps).
+        "areaServed": [
+          { "@type": "AdministrativeArea", "name": "Kabupaten Banyumas" },
+          { "@type": "AdministrativeArea", "name": "Kabupaten Cilacap" },
+          { "@type": "AdministrativeArea", "name": "Kabupaten Purbalingga" }
+        ]
+        // TODO: tambahkan "sameAs": [URL Facebook, Instagram, TikTok, dan Google Maps asli Anda]
       },
       {
         "@type": "FAQPage",
@@ -195,12 +198,11 @@ export default async function Home() {
   };
 
   return (
-    <main className="w-full overflow-hidden">
-      {/* Script ini akan otomatis di-inject oleh Next.js ke bagian <head> */}
-      <Script
-        id="structured-data"
+    <div className="w-full overflow-hidden">
+      {/* JSON-LD dirender di server sebagai <script> biasa (cara yang disarankan Next.js) */}
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
       <Hero />
@@ -409,6 +411,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
