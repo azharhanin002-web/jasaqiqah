@@ -8,13 +8,14 @@ export default function Hero() {
       {/* 1. Background Image Utama - Dioptimalkan dengan sizes */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/islamic.png"
+          src="/images/islamic-1920.webp"
           alt="Farhan Aqiqah Background"
           fill
           className="object-cover"
-          priority // Prioritas utama untuk background
-          sizes="100vw" // Memberitahu browser untuk tidak mendownload ukuran yang lebih besar dari layar
-          quality={85} // Mengurangi sedikit kualitas untuk penghematan bandwidth yang signifikan
+          loading="eager" // Background dekoratif tetap dimuat, tanpa mendahului foto utama
+          fetchPriority="low"
+          sizes="100vw"
+          quality={72}
         />
         {/* Gradasi Transparan */}
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-transparent" />
@@ -64,13 +65,14 @@ export default function Hero() {
               
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[3rem] border border-white/20 shadow-2xl z-10">
                 <Image
-                  src="/images/senyum.png"
+                  src="/images/senyum-1200.webp"
                   alt="Dokumentasi Farhan Aqiqah"
                   fill
                   className="object-cover transition-transform duration-[2000ms] hover:scale-105"
-                  priority // Wajib untuk LCP
-                  sizes="(max-width: 768px) 100vw, 420px" // Optimasi download gambar berdasarkan layar
-                  quality={90}
+                  priority // Prioritaskan foto utama untuk LCP
+                  fetchPriority="high"
+                  sizes="(max-width: 468px) calc(100vw - 48px), 420px"
+                  quality={80}
                 />
               </div>
 

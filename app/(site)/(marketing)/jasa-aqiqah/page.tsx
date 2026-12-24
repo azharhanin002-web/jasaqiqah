@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Jasa Aqiqah Purwokerto & Banyumas Terpercaya - Farhan Aqiqah",
     description: "Layanan aqiqah premium beralamat di Karangklesem, Purwokerto Selatan. Praktis, higienis, dan sesuai syariat Islam.",
-    url: "https://www.jasaqiqah.my.id/jasa-aqiqah",
+    url: "https://jasaqiqah.my.id/jasa-aqiqah",
     type: "website",
   },
 };
@@ -37,11 +37,11 @@ export default function JasaAqiqahPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": "https://www.jasaqiqah.my.id/jasa-aqiqah#service",
+    "@id": "https://jasaqiqah.my.id/jasa-aqiqah#service",
     "name": "Layanan Farhan Aqiqah",
     "serviceType": "Jasa aqiqah dan katering",
-    "provider": { "@id": "https://www.jasaqiqah.my.id/#organization" },
-    "url": "https://www.jasaqiqah.my.id/jasa-aqiqah",
+    "provider": { "@id": "https://jasaqiqah.my.id/#organization" },
+    "url": "https://jasaqiqah.my.id/jasa-aqiqah",
     "areaServed": [
       { "@type": "AdministrativeArea", "name": "Kabupaten Banyumas" },
       { "@type": "AdministrativeArea", "name": "Kabupaten Purbalingga" }

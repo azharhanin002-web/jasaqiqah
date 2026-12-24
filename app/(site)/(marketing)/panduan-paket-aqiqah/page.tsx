@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-const url = "https://www.jasaqiqah.my.id/panduan-paket-aqiqah";
+const url = "https://jasaqiqah.my.id/panduan-paket-aqiqah";
 const title = "Panduan Memilih Paket Aqiqah dan Menghitung Porsi";
 const description = "Cara memilih jumlah porsi, menu sate atau bistik, tengkleng, dan tambahan nasi box. Simak contoh perhitungan sebelum pesan aqiqah di Purwokerto.";
 
@@ -35,9 +35,9 @@ export default function PanduanPaketAqiqah() {
     headline: title,
     description,
     mainEntityOfPage: url,
-    image: "https://www.jasaqiqah.my.id/images/gallery-sate.jpg",
-    author: { "@type": "Organization", name: "Farhan Aqiqah", url: "https://www.jasaqiqah.my.id" },
-    publisher: { "@type": "Organization", name: "Farhan Aqiqah", logo: { "@type": "ImageObject", url: "https://www.jasaqiqah.my.id/images/logo-farhan.png" } },
+    image: "https://jasaqiqah.my.id/images/gallery-sate.jpg",
+    author: { "@type": "Organization", name: "Farhan Aqiqah", url: "https://jasaqiqah.my.id" },
+    publisher: { "@type": "Organization", name: "Farhan Aqiqah", logo: { "@type": "ImageObject", url: "https://jasaqiqah.my.id/images/logo-farhan.png" } },
     inLanguage: "id-ID",
   };
 

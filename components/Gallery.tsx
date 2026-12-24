@@ -63,7 +63,7 @@ export default function Gallery({ items }: { items: GalleryItem[] }) {
       {/* Pattern Gold Overlay */}
       <div 
         className="absolute inset-0 opacity-5 pointer-events-none bg-repeat"
-        style={{ backgroundImage: "url('/images/pattern-gold.png')", backgroundSize: '400px' }}
+        style={{ backgroundImage: "url('/images/pattern-gold-800.webp')", backgroundSize: '400px' }}
       ></div>
 
       <div className="max-w-6xl mx-auto px-6 relative z-10">
@@ -122,7 +122,7 @@ export default function Gallery({ items }: { items: GalleryItem[] }) {
                     src={item.url}
                     alt={item.alt || item.title}
                     fill
-                    sizes="(max-w-768px) 100vw, (max-w-1200px) 50vw, 33vw"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, (max-width: 1151px) 33vw, 347px"
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                 )}
@@ -169,7 +169,7 @@ export default function Gallery({ items }: { items: GalleryItem[] }) {
                 className="relative w-full max-w-5xl aspect-video rounded-3xl overflow-hidden border border-white/10 shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
               >
-                <Image src={selectedImg.url} alt={selectedImg.title} fill className="object-cover" />
+                <Image src={selectedImg.url} alt={selectedImg.title} fill sizes="(max-width: 1100px) 100vw, 1024px" className="object-cover" />
                 <div className="absolute bottom-0 left-0 w-full p-8 md:p-12 bg-gradient-to-t from-primary/95 via-primary/60 to-transparent">
                    <div className="flex items-center gap-2 text-accent mb-2">
                      {getIcon(selectedImg.category)}

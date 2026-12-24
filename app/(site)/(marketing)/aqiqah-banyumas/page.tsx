@@ -5,7 +5,7 @@ import { CheckCircle2, MessageCircle, Star, ShieldCheck, Utensils, Truck } from 
 
 // --- SEO & METADATA (Spesifik untuk Wilayah Banyumas) ---
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.jasaqiqah.my.id"),
+  metadataBase: new URL("https://jasaqiqah.my.id"),
   title: "Jasa Aqiqah Banyumas – Paket & Pengantaran",
   description: "Layanan jasa aqiqah Banyumas terbaik dan profesional. Kami menyediakan paket aqiqah lengkap dengan masakan lezat (Sate, Tengkleng, Bistik) dan gratis antar wilayah Banyumas.",
   keywords: ["aqiqah banyumas", "jasa aqiqah banyumas murah", "paket aqiqah banyumas", "catering aqiqah banyumas", "harga aqiqah banyumas"],
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Farhan Aqiqah - Jasa Aqiqah Terpercaya di Kabupaten Banyumas",
     description: "Nikmati kemudahan ibadah aqiqah dengan layanan profesional, praktis, dan sesuai syariat di wilayah Banyumas.",
-    url: "https://www.jasaqiqah.my.id/aqiqah-banyumas",
+    url: "https://jasaqiqah.my.id/aqiqah-banyumas",
     siteName: "Farhan Aqiqah",
     images: [{ url: "/images/og-image-large.png", width: 1200, height: 630, alt: "Farhan Aqiqah Banyumas" }],
     locale: "id_ID",
@@ -33,11 +33,11 @@ export default function AqiqahBanyumasPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": "https://www.jasaqiqah.my.id/aqiqah-banyumas#service",
+    "@id": "https://jasaqiqah.my.id/aqiqah-banyumas#service",
     "name": "Layanan aqiqah Banyumas",
     "serviceType": "Jasa aqiqah dan katering",
-    "url": "https://www.jasaqiqah.my.id/aqiqah-banyumas",
-    "provider": { "@id": "https://www.jasaqiqah.my.id/#organization" },
+    "url": "https://jasaqiqah.my.id/aqiqah-banyumas",
+    "provider": { "@id": "https://jasaqiqah.my.id/#organization" },
     "areaServed": { "@type": "AdministrativeArea", "name": "Kabupaten Banyumas" }
   };
 

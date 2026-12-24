@@ -5,7 +5,7 @@ import { CheckCircle2, MessageCircle, Star, ShieldCheck, Utensils, Truck, MapPin
 
 // --- SEO & METADATA (Spesifik Wilayah Purbalingga) ---
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.jasaqiqah.my.id"),
+  metadataBase: new URL("https://jasaqiqah.my.id"),
   title: "Jasa Aqiqah Purbalingga – Paket & Pengantaran",
   description: "Layanan jasa aqiqah Purbalingga terpercaya. Paket kambing aqiqah lengkap, masakan enak (Sate, Tengkleng, Bistik), dan gratis ongkir ke wilayah Purbalingga. Cek harga paket sekarang!",
   keywords: ["aqiqah purbalingga", "jasa aqiqah purbalingga", "paket aqiqah purbalingga murah", "kambing aqiqah purbalingga", "catering aqiqah purbalingga"],
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Farhan Aqiqah - Spesialis Jasa Aqiqah Profesional di Purbalingga",
     description: "Ibadah aqiqah jadi lebih praktis dan berkah dengan layanan Farhan Aqiqah. Gratis pengiriman untuk area Kabupaten Purbalingga.",
-    url: "https://www.jasaqiqah.my.id/aqiqah-purbalingga",
+    url: "https://jasaqiqah.my.id/aqiqah-purbalingga",
     siteName: "Farhan Aqiqah",
     images: [{ url: "/images/og-image-large.png", width: 1200, height: 630, alt: "Farhan Aqiqah Purbalingga" }],
     locale: "id_ID",
@@ -33,11 +33,11 @@ export default function AqiqahPurbalinggaPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": "https://www.jasaqiqah.my.id/aqiqah-purbalingga#service",
+    "@id": "https://jasaqiqah.my.id/aqiqah-purbalingga#service",
     "name": "Layanan aqiqah Purbalingga",
     "serviceType": "Jasa aqiqah dan katering",
-    "url": "https://www.jasaqiqah.my.id/aqiqah-purbalingga",
-    "provider": { "@id": "https://www.jasaqiqah.my.id/#organization" },
+    "url": "https://jasaqiqah.my.id/aqiqah-purbalingga",
+    "provider": { "@id": "https://jasaqiqah.my.id/#organization" },
     "areaServed": { "@type": "AdministrativeArea", "name": "Kabupaten Purbalingga" }
   };
 

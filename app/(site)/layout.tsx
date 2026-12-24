@@ -22,7 +22,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.jasaqiqah.my.id"),
+  metadataBase: new URL("https://jasaqiqah.my.id"),
   title: {
     default: "Farhan Aqiqah – Jasa Aqiqah Purwokerto & Banyumas",
     template: "%s | Farhan Aqiqah",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Farhan Aqiqah – Layanan Aqiqah Purwokerto",
     description: "Profesional, Praktis, dan Sesuai Syariat. Layanan aqiqah terpercaya untuk wilayah Banyumas dan sekitarnya.",
-    url: "https://www.jasaqiqah.my.id",
+    url: "https://jasaqiqah.my.id",
     siteName: "Farhan Aqiqah",
     images: [
       {

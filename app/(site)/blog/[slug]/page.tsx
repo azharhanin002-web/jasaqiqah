@@ -35,6 +35,7 @@ const ptComponents: PortableTextComponents = {
               src={urlFor(value).url()}
               alt={value.alt || "Gambar Farhan Aqiqah"}
               fill
+              sizes="(max-width: 1023px) 100vw, (max-width: 1151px) 66vw, 720px"
               className="object-cover"
             />
           </div>
@@ -119,7 +120,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const ytThumb = data.post.youtubeUrl ? getYouTubeThumbnail(data.post.youtubeUrl) : null;
   const ogImage = data.post.mainImage ? urlFor(data.post.mainImage).url() : ytThumb;
   
-  const url = `https://www.jasaqiqah.my.id/blog/${resolvedParams.slug}`;
+  const url = `https://jasaqiqah.my.id/blog/${resolvedParams.slug}`;
 
   return {
     // Brand " | Farhan Aqiqah" ditambahkan otomatis oleh title.template di layout.tsx,
@@ -160,7 +161,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
   const readingTime = calculateReadingTime(post.body);
 
   // --- STRUCTURED DATA: BlogPosting + BreadcrumbList ---
-  const articleUrl = `https://www.jasaqiqah.my.id/blog/${resolvedParams.slug}`;
+  const articleUrl = `https://jasaqiqah.my.id/blog/${resolvedParams.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -176,7 +177,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
         publisher: {
           "@type": "Organization",
           name: "Farhan Aqiqah",
-          logo: { "@type": "ImageObject", url: "https://www.jasaqiqah.my.id/images/logo-farhan.png" },
+          logo: { "@type": "ImageObject", url: "https://jasaqiqah.my.id/images/logo-farhan.png" },
         },
         mainEntityOfPage: articleUrl,
         inLanguage: "id-ID",
@@ -184,8 +185,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Beranda", item: "https://www.jasaqiqah.my.id" },
-          { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.jasaqiqah.my.id/blog" },
+          { "@type": "ListItem", position: 1, name: "Beranda", item: "https://jasaqiqah.my.id" },
+          { "@type": "ListItem", position: 2, name: "Blog", item: "https://jasaqiqah.my.id/blog" },
           { "@type": "ListItem", position: 3, name: post.title, item: articleUrl },
         ],
       },
@@ -202,7 +203,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
       
       {/* 1. HERO HEADER */}
       <section className="relative pt-40 pb-20 bg-primary overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.05] pointer-events-none bg-[url('/images/terang.png')] bg-repeat" style={{ backgroundSize: '400px' }}></div>
+        <div className="absolute inset-0 opacity-[0.05] pointer-events-none bg-[url('/images/terang-800.webp')] bg-repeat" style={{ backgroundSize: '400px' }}></div>
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/90 to-white/10 pointer-events-none"></div>
         
         <div className="max-w-6xl mx-auto px-6 relative z-10">
@@ -261,7 +262,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
               <div className="mb-12">
                 {/* MODIFIKASI: Pangkas radius iframe Youtube menjadi rounded-md */}
                 <div className="relative aspect-video w-full rounded-md overflow-hidden shadow-2xl border border-gray-100 bg-black">
-                  <iframe width="100%" height="100%" src={`https://www.youtube.com/embed/${youtubeId}`} frameBorder="0" allowFullScreen></iframe>
+                  <iframe width="100%" height="100%" src={`https://www.youtube.com/embed/${youtubeId}`} frameBorder="0" loading="lazy" title={post.title} allowFullScreen></iframe>
                 </div>
                 {post.mainImage?.caption && <p className="text-center text-sm italic text-gray-400 mt-4 font-medium">{post.mainImage.caption}</p>}
               </div>
@@ -269,7 +270,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
               <div className="mb-12">
                 {/* MODIFIKASI: Pangkas radius foto utama menjadi rounded-md */}
                 <div className="relative aspect-video w-full rounded-md overflow-hidden shadow-xl border border-gray-100">
-                  <Image src={urlFor(post.mainImage).url()} alt={post.mainImage.alt || post.title} fill className="object-cover" priority />
+                  <Image src={urlFor(post.mainImage).url()} alt={post.mainImage.alt || post.title} fill sizes="(max-width: 1023px) 100vw, (max-width: 1151px) 66vw, 720px" className="object-cover" priority />
                 </div>
                 {post.mainImage.caption && <p className="text-center text-sm italic text-gray-400 mt-4 font-medium">{post.mainImage.caption}</p>}
               </div>
@@ -296,7 +297,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
                       <Link key={i} href={`/blog/${rel.slug}`} className="group block">
                         {/* MODIFIKASI: Pangkas radius gambar artikel terkait menjadi rounded-md */}
                         <div className="relative aspect-video rounded-md overflow-hidden mb-3 bg-gray-100 border border-gray-100">
-                          {relImg && <Image src={relImg} alt={rel.title} fill className="object-cover group-hover:scale-105 transition-transform" />}
+                          {relImg && <Image src={relImg} alt={rel.title} fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, (max-width: 1151px) 33vw, 348px" className="object-cover group-hover:scale-105 transition-transform" />}
                         </div>
                         <h5 className="font-bold text-primary group-hover:text-accent transition-colors leading-tight line-clamp-2">{rel.title}</h5>
                       </Link>
@@ -341,7 +342,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
                     <span className="text-5xl font-black text-gray-100 group-hover:text-accent/20 transition-colors leading-none pt-1">{i + 1}</span>
                     <div className="flex-1">
                       <div className="relative aspect-[4/3] w-20 rounded-md overflow-hidden float-right ml-3 bg-gray-50 border border-gray-100 shadow-sm">
-                        {pop.imageUrl && <Image src={pop.imageUrl} alt={pop.title} fill className="object-cover group-hover:scale-110 transition-transform" />}
+                        {pop.imageUrl && <Image src={pop.imageUrl} alt={pop.title} fill sizes="80px" className="object-cover group-hover:scale-110 transition-transform" />}
                       </div>
                       <h5 className="font-bold text-primary group-hover:text-accent transition-colors leading-snug text-sm line-clamp-3 mb-2">{pop.title}</h5>
                       <p className="text-[10px] font-bold text-gray-400 uppercase tracking-tight">

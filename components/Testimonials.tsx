@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import { Star, Quote, ChevronRight } from "lucide-react";
@@ -59,6 +57,7 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
                       alt={`Testimoni ${item.name}`}
                       width={100}
                       height={100}
+                      sizes="(max-width: 767px) 80px, 96px"
                       className="w-full h-full object-cover"
                     />
                   ) : (

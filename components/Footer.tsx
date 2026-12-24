@@ -17,6 +17,7 @@ export default function Footer() {
                 src="/images/logo-farhan.png" 
                 alt="Farhan Aqiqah Logo" 
                 fill 
+                sizes="40px"
                 className="object-contain"
               />
             </div>

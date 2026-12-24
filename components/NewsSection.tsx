@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -68,6 +66,7 @@ export default function NewsSection({ posts }: { posts: Post[] }) {
                           src={imageSrc}
                           alt={post.mainImage?.alt || post.title}
                           fill
+                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1151px) 25vw, 258px"
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                         {/* Overlay khusus untuk postingan Video */}
