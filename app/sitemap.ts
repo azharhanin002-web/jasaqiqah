@@ -6,7 +6,7 @@ import { groq } from "next-sanity";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://www.jasaqiqah.my.id';
+  const baseUrl = 'https://jasaqiqah.my.id';
 
   // Ambil data Sanity
   const posts = await client.fetch(groq`*[_type == "post" && defined(slug.current)] { "slug": slug.current, _updatedAt }`);

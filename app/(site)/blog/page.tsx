@@ -86,7 +86,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       
       {/* 1. HERO SECTION */}
       <section className="relative w-full bg-primary pt-40 pb-24 overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('/images/pattern-gold.png')] bg-repeat" style={{ backgroundSize: '400px' }}></div>
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('/images/pattern-gold-800.webp')] bg-repeat" style={{ backgroundSize: '400px' }}></div>
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-gradient-to-b from-accent/5 via-transparent to-primary pointer-events-none"></div>
 
         <div className="max-w-6xl mx-auto px-6 relative z-10 text-center">
@@ -149,6 +149,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                         src={imageSrc} 
                         alt={featuredPost.title}
                         fill
+                        sizes="(max-width: 1023px) 100vw, (max-width: 1151px) 60vw, 662px"
                         className="object-cover transition-transform duration-[2s] group-hover:scale-105"
                         priority
                       />
@@ -210,6 +211,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                           src={imageSrc} 
                           alt={post.title}
                           fill
+                          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, (max-width: 1151px) 25vw, 258px"
                           className="object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         {post.youtubeUrl && !post.image && (

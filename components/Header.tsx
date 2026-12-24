@@ -53,7 +53,8 @@ export default function Header({ variant = "dark" }: HeaderProps) {
               alt="Logo Farhan Aqiqah"
               fill
               className="object-contain"
-              priority
+              sizes="40px"
+              loading="eager"
             />
           </div>
           <div className="flex flex-col">

@@ -51,9 +51,10 @@ export default function Features() {
             <div className="absolute inset-0 bg-accent/20 rounded-[2.5rem] transform -rotate-3 transition-transform duration-500 group-hover:rotate-0"></div>
             <div className="relative h-full w-full rounded-[2.5rem] overflow-hidden shadow-2xl border border-white/20">
                <Image 
-                  src="/images/order.png" // Pastikan gambar ini ada, atau ganti dengan /images/kantor.jpg
+                  src="/images/order-1280.webp"
                   alt="Nilai Lebih Farhan Aqiqah" 
                   fill 
+                  sizes="(max-width: 767px) 100vw, (max-width: 1151px) 50vw, 528px"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                />
                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>

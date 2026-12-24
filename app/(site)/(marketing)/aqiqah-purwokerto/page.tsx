@@ -5,7 +5,7 @@ import { CheckCircle2, MessageCircle, TrendingUp, Users, ChefHat } from "lucide-
 
 // --- SEO & METADATA (Spesifik untuk Halaman Aqiqah Purwokerto) ---
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.jasaqiqah.my.id"),
+  metadataBase: new URL("https://jasaqiqah.my.id"),
   title: "Paket Aqiqah Purwokerto – Harga, Menu & Pengantaran",
   description: "Cek paket aqiqah Purwokerto mulai Rp1,7 juta, pilihan sate, bistik dan tengkleng, nasi box serta pengantaran. Lokasi Farhan Aqiqah di Karangklesem.",
   keywords: ["aqiqah purwokerto", "jasa aqiqah banyumas", "paket aqiqah purwokerto", "aqiqah terdekat", "farhan aqiqah purwokerto"],
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Farhan Aqiqah - Jasa Aqiqah Purwokerto & Banyumas Terbaik",
     description: "Profesional, Praktis, dan Sesuai Syariat. Layanan aqiqah terpercaya dengan bonus lengkap di Purwokerto.",
-    url: "https://www.jasaqiqah.my.id/aqiqah-purwokerto",
+    url: "https://jasaqiqah.my.id/aqiqah-purwokerto",
     siteName: "Farhan Aqiqah",
     images: [{ url: "/images/og-image-large.png", width: 1200, height: 630, alt: "Farhan Aqiqah Purwokerto" }],
     locale: "id_ID",

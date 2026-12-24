@@ -13,7 +13,7 @@ import { client } from "@/sanity/lib/client";
 import { groq } from "next-sanity";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.jasaqiqah.my.id"),
+  metadataBase: new URL("https://jasaqiqah.my.id"),
 
   title: { absolute: "Jasa Aqiqah Purwokerto & Banyumas | Farhan Aqiqah" },
 
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
   ],
 
   alternates: {
-    canonical: "https://www.jasaqiqah.my.id"
+    canonical: "https://jasaqiqah.my.id"
   },
 
   openGraph: {
     title: "Jasa Aqiqah Purwokerto & Banyumas | Murah, Lengkap & Gratis Antar",
     description: "Layanan aqiqah terpercaya di Purwokerto & Banyumas. Paket lengkap, higienis, sesuai syariat. Order mudah via WhatsApp sekarang.",
-    url: "https://www.jasaqiqah.my.id",
+    url: "https://jasaqiqah.my.id",
     siteName: "Farhan Aqiqah",
     images: [
       {
@@ -134,12 +134,12 @@ export default async function Home() {
     "@graph": [
       {
         "@type": "LocalBusiness",
-        "@id": "https://www.jasaqiqah.my.id/#organization",
+        "@id": "https://jasaqiqah.my.id/#organization",
         "name": "Farhan Aqiqah",
-        "image": "https://www.jasaqiqah.my.id/images/kantor.jpg",
-        "logo": "https://www.jasaqiqah.my.id/images/logo-farhan.png",
+        "image": "https://jasaqiqah.my.id/images/kantor.jpg",
+        "logo": "https://jasaqiqah.my.id/images/logo-farhan.png",
         "description": "Layanan jasa aqiqah Purwokerto & Banyumas terbaik. Masakan lezat, profesional, praktis, dan sesuai syariat.",
-        "url": "https://www.jasaqiqah.my.id",
+        "url": "https://jasaqiqah.my.id",
         "telephone": "+62895324383400", // Sesuai permintaan Abah, nomor tidak berubah
         "priceRange": "Rp1.700.000 - Rp3.500.000",
         "address": {
@@ -218,8 +218,7 @@ export default async function Home() {
               alt="Kantor Layanan Farhan Aqiqah" 
               fill 
               className="object-cover" 
-              priority 
-              sizes="(max-width: 1200px) 100vw, 1200px"
+              sizes="(max-width: 944px) calc(100vw - 48px), 896px"
             />
           </div>
         </div>

@@ -9,7 +9,9 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@sanity/icons": "^3.8.0",
     "@sanity/image-url": "^2.1.1",
+    "@sanity/ui": "^2.16.29",
     "@sanity/vision": "^3.70.0",
     "clsx": "^2.1.1",
     "framer-motion": "^11.18.2",
