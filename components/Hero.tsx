@@ -21,21 +21,6 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent opacity-60" />
       </div>
 
-      {/* 2. Background Pattern - Dioptimalkan dengan CSS Class (Menghindari Inline Style Berat) */}
-      <div 
-        className="absolute inset-0 opacity-[0.05] pointer-events-none z-[1] bg-repeat bg-[length:500px]" 
-        style={{ 
-          backgroundImage: "url('/images/islamic.png')", 
-        }}
-      />
-
-      {/* 3. Dekorasi Teks Besar di Background */}
-      <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none select-none z-[1]">
-        <h2 className="text-[20vw] font-black text-white leading-none tracking-tighter">
-          {/* Kosong untuk estetika sesuai kode asli */}
-        </h2>
-      </div>
-
       {/* Kontainer Utama */}
       <div className="max-w-6xl mx-auto px-6 relative z-10 w-full">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
@@ -44,17 +29,16 @@ export default function Hero() {
           <div className="lg:col-span-7 text-left space-y-8 order-2 lg:order-1">
             <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-accent/20 border border-accent/30 text-accent text-[10px] font-black uppercase tracking-[0.2em] backdrop-blur-sm">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-              Jasa Aqiqah Nomor Satu Purwokerto
+              Sempurnakan Ibadah, Hadirkan Berkah
             </div>
             
             <h1 className="text-4xl md:text-6xl xl:text-7xl font-black text-white leading-[0.95] tracking-tighter drop-shadow-sm">
-              Sempurnakan <span className="text-accent italic">Ibadah</span>,<br />
-              Hadirkan Berkah.
+              Jasa Aqiqah <span className="text-accent italic">Purwokerto</span><br />
+              &amp; Banyumas
             </h1>
             
             <p className="text-gray-300 text-lg md:text-xl max-w-xl leading-relaxed font-medium drop-shadow-md">
-              Layanan <strong>aqiqah Purwokerto</strong> & <strong>Banyumas</strong> profesional. 
-              Masakan lezat, proses sesuai syariat, dan pengantaran praktis sampai depan rumah.
+              Farhan Aqiqah menyediakan paket kambing dan nasi box dengan pilihan sate, bistik, dan tengkleng. Masakan lezat, proses sesuai syariat, dan pengantaran praktis sampai depan rumah.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-6">

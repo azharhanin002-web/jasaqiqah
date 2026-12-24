@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Calendar, Star, ArrowRight, Clock, Play } from "lucide-react";
 import { client } from "@/sanity/lib/client"; 
 import { groq } from "next-sanity";
+
+export const metadata: Metadata = {
+  title: "Artikel & Panduan Aqiqah",
+  description: "Panduan aqiqah, informasi paket dan tips menyiapkan tasyakuran keluarga dari Farhan Aqiqah.",
+  alternates: { canonical: "/blog" },
+  openGraph: { title: "Artikel & Panduan Aqiqah | Farhan Aqiqah", url: "/blog", type: "website", siteName: "Farhan Aqiqah" },
+};
 
 // --- 1. DEFINISI INTERFACE & PROPS NEXT.JS 15 ---
 interface Post {
@@ -35,7 +43,7 @@ const getYouTubeThumbnail = (url?: string) => {
 
 // --- 3. QUERY DATA BLOG ---
 async function getBlogData(category?: string): Promise<BlogData> {
-  const filter = category && category !== "Semua" ? `&& "${category}" in categories[]->title` : "";
+  const filter = category && category !== "Semua" ? "&& $category in categories[]->title" : "";
   
   const query = groq`{
     "posts": *[_type == "post" ${filter}] | order(publishedAt desc) {
@@ -50,7 +58,7 @@ async function getBlogData(category?: string): Promise<BlogData> {
     "allCategories": *[_type == "category"] | order(title asc).title
   }`;
 
-  return await client.fetch(query, {}, { next: { revalidate: 60 } });
+  return await client.fetch(query, { category: category || "" }, { next: { revalidate: 60 } });
 }
 
 function formatDate(dateString: string) {
@@ -92,6 +100,16 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
             Informasi terupdate seputar ibadah aqiqah dan tips islami untuk Ayah & Bunda.
           </p>
         </div>
+      </section>
+      <section className="mx-auto max-w-6xl px-6 pt-10">
+        <article className="grid items-center gap-5 rounded-2xl border border-gray-200 p-5 sm:grid-cols-[160px_1fr]">
+          <Image src="/images/gallery-sate.jpg" alt="Sate kambing dan pilihan menu Farhan Aqiqah" width={320} height={200} sizes="(max-width: 640px) 100vw, 160px" className="h-28 w-full rounded-lg object-cover" />
+          <div>
+            <span className="text-sm font-semibold text-gray-500">Panduan Paket</span>
+            <h2 className="text-xl font-bold text-primary"><Link href="/panduan-paket-aqiqah">Menghitung porsi dan memilih paket aqiqah</Link></h2>
+            <p className="mt-2 text-gray-600">Pelajari pilihan menu, perkiraan nasi box, dan hal yang perlu dikonfirmasi sebelum pesan.</p>
+          </div>
+        </article>
       </section>
 
       {/* 2. KATEGORI MENU */}

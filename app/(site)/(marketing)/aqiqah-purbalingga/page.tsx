@@ -1,13 +1,12 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import Header from "@/components/Header";
 import { CheckCircle2, MessageCircle, Star, ShieldCheck, Utensils, Truck, MapPin } from "lucide-react";
 
 // --- SEO & METADATA (Spesifik Wilayah Purbalingga) ---
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.jasaqiqah.my.id"),
-  title: "Jasa Aqiqah Purbalingga Terbaik | Paket Kambing & Catering Berkah - Farhan Aqiqah",
+  title: "Jasa Aqiqah Purbalingga – Paket & Pengantaran",
   description: "Layanan jasa aqiqah Purbalingga terpercaya. Paket kambing aqiqah lengkap, masakan enak (Sate, Tengkleng, Bistik), dan gratis ongkir ke wilayah Purbalingga. Cek harga paket sekarang!",
   keywords: ["aqiqah purbalingga", "jasa aqiqah purbalingga", "paket aqiqah purbalingga murah", "kambing aqiqah purbalingga", "catering aqiqah purbalingga"],
   alternates: { canonical: "/aqiqah-purbalingga" },
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
     description: "Ibadah aqiqah jadi lebih praktis dan berkah dengan layanan Farhan Aqiqah. Gratis pengiriman untuk area Kabupaten Purbalingga.",
     url: "https://www.jasaqiqah.my.id/aqiqah-purbalingga",
     siteName: "Farhan Aqiqah",
-    images: [{ url: "/images/og-image-purbalingga.png", width: 1200, height: 630, alt: "Farhan Aqiqah Purbalingga" }],
+    images: [{ url: "/images/og-image-large.png", width: 1200, height: 630, alt: "Farhan Aqiqah Purbalingga" }],
     locale: "id_ID",
     type: "article",
   },
@@ -33,41 +32,13 @@ const hargaJantan = [
 export default function AqiqahPurbalinggaPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://www.jasaqiqah.my.id/aqiqah-purbalingga/#organization",
-        "name": "Farhan Aqiqah Purbalingga",
-        "description": "Layanan aqiqah profesional melayani wilayah Kabupaten Purbalingga.",
-        "url": "https://www.jasaqiqah.my.id/aqiqah-purbalingga",
-        "telephone": "+62895324383400",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Jl. Lesanpura No. 17 RT 01/01 Karangklesem",
-          "addressLocality": "Purwokerto Selatan",
-          "addressRegion": "Jawa Tengah",
-          "addressCountry": "ID"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": -7.3875,
-          "longitude": 109.3514
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Apakah Farhan Aqiqah melayani pengiriman ke Bobotsari dan Bukateja?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Tentu! Kami melayani pengiriman gratis untuk seluruh wilayah Kabupaten Purbalingga, termasuk Bobotsari, Bukateja, Kalimanah, dan Bojongsari."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "Service",
+    "@id": "https://www.jasaqiqah.my.id/aqiqah-purbalingga#service",
+    "name": "Layanan aqiqah Purbalingga",
+    "serviceType": "Jasa aqiqah dan katering",
+    "url": "https://www.jasaqiqah.my.id/aqiqah-purbalingga",
+    "provider": { "@id": "https://www.jasaqiqah.my.id/#organization" },
+    "areaServed": { "@type": "AdministrativeArea", "name": "Kabupaten Purbalingga" }
   };
 
   return (
@@ -75,7 +46,7 @@ export default function AqiqahPurbalinggaPage() {
       <Header variant="light" />
 
       <main className="w-full bg-white overflow-hidden">
-        <Script id="structured-data-purbalingga" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script id="structured-data-purbalingga" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
         {/* 1. HERO SECTION */}
         <section className="pt-32 pb-20 bg-gray-50 border-b border-gray-100 text-center relative overflow-hidden">
@@ -227,6 +198,15 @@ export default function AqiqahPurbalinggaPage() {
             <Link href="https://wa.me/62895324383400" className="bg-primary text-white px-12 py-6 rounded-2xl font-black uppercase text-xs tracking-[0.3em] shadow-2xl inline-block hover:scale-105 transition-all active:scale-95">
               Hubungi Admin Kami
             </Link>
+          </div>
+        </section>
+        <section className="mx-auto max-w-5xl px-6 pb-16 text-center">
+          <h2 className="text-xl font-bold text-primary">Informasi paket lengkap</h2>
+          <p className="mt-3 text-gray-600">Bandingkan paket kambing jantan dan betina, menu dan tambahan nasi box sebelum memesan.</p>
+          <div className="mt-4 flex flex-wrap justify-center gap-5">
+            <Link href="/#paket" className="font-bold text-primary underline">Daftar harga lengkap</Link>
+            <Link href="/panduan-paket-aqiqah" className="font-bold text-primary underline">Panduan memilih paket</Link>
+            <Link href="/kontak" className="font-bold text-primary underline">Kontak workshop</Link>
           </div>
         </section>
       </main>

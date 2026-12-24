@@ -1,13 +1,12 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import Header from "@/components/Header";
 import { CheckCircle2, MessageCircle, Star, ShieldCheck, Utensils, Truck } from "lucide-react";
 
 // --- SEO & METADATA (Spesifik untuk Wilayah Banyumas) ---
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.jasaqiqah.my.id"),
-  title: "Jasa Aqiqah Banyumas Terpercaya | Paket Lengkap & Sesuai Syariat - Farhan Aqiqah",
+  title: "Jasa Aqiqah Banyumas – Paket & Pengantaran",
   description: "Layanan jasa aqiqah Banyumas terbaik dan profesional. Kami menyediakan paket aqiqah lengkap dengan masakan lezat (Sate, Tengkleng, Bistik) dan gratis antar wilayah Banyumas.",
   keywords: ["aqiqah banyumas", "jasa aqiqah banyumas murah", "paket aqiqah banyumas", "catering aqiqah banyumas", "harga aqiqah banyumas"],
   alternates: { canonical: "/aqiqah-banyumas" },
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
     description: "Nikmati kemudahan ibadah aqiqah dengan layanan profesional, praktis, dan sesuai syariat di wilayah Banyumas.",
     url: "https://www.jasaqiqah.my.id/aqiqah-banyumas",
     siteName: "Farhan Aqiqah",
-    images: [{ url: "/images/og-image-banyumas.png", width: 1200, height: 630, alt: "Farhan Aqiqah Banyumas" }],
+    images: [{ url: "/images/og-image-large.png", width: 1200, height: 630, alt: "Farhan Aqiqah Banyumas" }],
     locale: "id_ID",
     type: "article",
   },
@@ -33,41 +32,13 @@ const hargaJantan = [
 export default function AqiqahBanyumasPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://www.jasaqiqah.my.id/aqiqah-banyumas/#organization",
-        "name": "Farhan Aqiqah Banyumas",
-        "description": "Jasa Aqiqah terbaik di wilayah Kabupaten Banyumas. Masakan lezat sesuai syariat.",
-        "url": "https://www.jasaqiqah.my.id/aqiqah-banyumas",
-        "telephone": "+62895324383400",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Jl. Lesanpura No. 17 RT 01/01 Karangklesem",
-          "addressLocality": "Purwokerto Selatan",
-          "addressRegion": "Jawa Tengah",
-          "addressCountry": "ID"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": -7.4244,
-          "longitude": 109.2303
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Apakah Farhan Aqiqah melayani seluruh area Kabupaten Banyumas?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Ya, kami melayani pengiriman gratis untuk seluruh wilayah Kabupaten Banyumas termasuk Sokaraja, Ajibarang, Wangon, dan sekitarnya."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "Service",
+    "@id": "https://www.jasaqiqah.my.id/aqiqah-banyumas#service",
+    "name": "Layanan aqiqah Banyumas",
+    "serviceType": "Jasa aqiqah dan katering",
+    "url": "https://www.jasaqiqah.my.id/aqiqah-banyumas",
+    "provider": { "@id": "https://www.jasaqiqah.my.id/#organization" },
+    "areaServed": { "@type": "AdministrativeArea", "name": "Kabupaten Banyumas" }
   };
 
   return (
@@ -75,7 +46,7 @@ export default function AqiqahBanyumasPage() {
       <Header variant="light" />
 
       <main className="w-full bg-white overflow-hidden">
-        <Script id="structured-data-banyumas" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script id="structured-data-banyumas" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
         {/* 1. HERO SECTION */}
         <section className="pt-32 pb-20 bg-[#fdfaf0] border-b border-accent/10 text-center">
@@ -219,6 +190,15 @@ export default function AqiqahBanyumasPage() {
             <Link href="https://wa.me/62895324383400" className="bg-primary text-white px-12 py-6 rounded-2xl font-black uppercase text-xs tracking-widest shadow-2xl inline-block hover:scale-105 transition-all">
               Kirim Pesan WhatsApp
             </Link>
+          </div>
+        </section>
+        <section className="mx-auto max-w-5xl px-6 pb-16 text-center">
+          <h2 className="text-xl font-bold text-primary">Informasi paket lengkap</h2>
+          <p className="mt-3 text-gray-600">Bandingkan paket kambing jantan dan betina, menu dan tambahan nasi box sebelum memesan.</p>
+          <div className="mt-4 flex flex-wrap justify-center gap-5">
+            <Link href="/#paket" className="font-bold text-primary underline">Daftar harga lengkap</Link>
+            <Link href="/panduan-paket-aqiqah" className="font-bold text-primary underline">Panduan memilih paket</Link>
+            <Link href="/kontak" className="font-bold text-primary underline">Kontak workshop</Link>
           </div>
         </section>
       </main>

@@ -6,8 +6,8 @@ import { CheckCircle2, MessageCircle, TrendingUp, Users, ChefHat } from "lucide-
 // --- SEO & METADATA (Spesifik untuk Halaman Aqiqah Purwokerto) ---
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.jasaqiqah.my.id"),
-  title: "Panduan Lengkap Memilih Jasa Aqiqah Purwokerto Terbaik | Farhan Aqiqah",
-  description: "Mencari jasa aqiqah Purwokerto terbaik? Farhan Aqiqah menawarkan paket lengkap, harga murah, masakan lezat, profesional, dan sesuai syariat. Konsultasi Gratis via WhatsApp sekarang.",
+  title: "Paket Aqiqah Purwokerto – Harga, Menu & Pengantaran",
+  description: "Cek paket aqiqah Purwokerto mulai Rp1,7 juta, pilihan sate, bistik dan tengkleng, nasi box serta pengantaran. Lokasi Farhan Aqiqah di Karangklesem.",
   keywords: ["aqiqah purwokerto", "jasa aqiqah banyumas", "paket aqiqah purwokerto", "aqiqah terdekat", "farhan aqiqah purwokerto"],
   alternates: { canonical: "/aqiqah-purwokerto" },
   openGraph: {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     description: "Profesional, Praktis, dan Sesuai Syariat. Layanan aqiqah terpercaya dengan bonus lengkap di Purwokerto.",
     url: "https://www.jasaqiqah.my.id/aqiqah-purwokerto",
     siteName: "Farhan Aqiqah",
-    images: [{ url: "/images/og-image-purwokerto.png", width: 1200, height: 630, alt: "Farhan Aqiqah Purwokerto" }],
+    images: [{ url: "/images/og-image-large.png", width: 1200, height: 630, alt: "Farhan Aqiqah Purwokerto" }],
     locale: "id_ID",
     type: "article",
   },
@@ -42,14 +42,18 @@ export default function AqiqahPurwokertoPage() {
           <div className="max-w-6xl mx-auto px-6 text-center">
             <p className="text-accent font-black text-xs md:text-sm uppercase tracking-[0.3em] mb-4">Solusi Ibadah Buah Hati</p>
             <h1 className="text-4xl md:text-6xl font-black text-primary mb-8 tracking-tighter leading-tight">
-              Panduan Memilih Jasa Aqiqah <br className="hidden md:block" /> Purwokerto Terbaik & Terpercaya
+              Paket Aqiqah <br className="hidden md:block" /> Purwokerto
             </h1>
             <p className="max-w-3xl mx-auto text-gray-500 font-medium leading-relaxed mb-12">
-              Mencari jasa aqiqah di Purwokerto yang sesuai syariat, praktis, dan menyajikan masakan lezat bukanlah hal mudah. Tim Farhan Aqiqah menyusun panduan lengkap ini untuk membantu Anda menyempurnakan ibadah aqiqah buah hati tercinta.
+              Farhan Aqiqah melayani keluarga di empat kecamatan Purwokerto dari workshop di Karangklesem. Pilih paket kambing, menu sate atau bistik dan tengkleng, serta tambahan nasi box sesuai kebutuhan acara.
             </p>
             <Link href="https://wa.me/62895324383400" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-4 bg-primary text-white px-10 py-5 rounded-2xl font-black uppercase text-xs tracking-widest shadow-2xl hover:scale-105 transition-all">
               <MessageCircle size={18} /> Konsultasi Gratis Sekarang
             </Link>
+            <div className="mt-5 flex flex-wrap justify-center gap-4">
+              <Link href="/#paket" className="font-bold text-primary underline">Lihat harga paket mulai Rp1,7 juta</Link>
+              <Link href="/kontak" className="font-bold text-primary underline">Lokasi workshop &amp; kontak</Link>
+            </div>
           </div>
         </section>
 
@@ -66,8 +70,8 @@ export default function AqiqahPurwokertoPage() {
             </p>
 
             <blockquote className="bg-[#fcf8e8] p-8 rounded-3xl border border-accent/20 my-12">
-              <h3 className="text-primary !text-2xl mt-0">Farhan Aqiqah Purwokerto: Kualitas Nomor Satu</h3>
-              <p className="text-gray-700 !leading-relaxed">Farhan Aqiqah hadir di Purwokerto dengan komitmen tunggal: menyempurnakan ibadah aqiqah Anda dengan layanan yang tak tertandingi. Kami memadukan ketaatan pada syariat dengan keahlian kuliner terbaik.</p>
+              <h3 className="text-primary !text-2xl mt-0">Farhan Aqiqah Purwokerto: Pilihan Menu dan Layanan</h3>
+              <p className="text-gray-700 !leading-relaxed">Farhan Aqiqah hadir di Purwokerto dengan komitmen tunggal: menyempurnakan ibadah aqiqah Anda dengan layanan yang tak tertandingi. Kami memadukan ketaatan pada syariat dengan pengalaman mengolah hidangan kambing.</p>
             </blockquote>
 
             <h2 id="kriteria">Kriteria Jasa Aqiqah Purwokerto Terpercaya</h2>
@@ -90,7 +94,7 @@ export default function AqiqahPurwokertoPage() {
 
             <h3 id="bonus">4. Bonus Eksklusif</h3>
             <p>
-              Sebagai Jasa Aqiqah Purwokerto nomor satu, kami memberikan nilai tambah eksklusif untuk setiap pemesanan. Paket Anda sudah termasuk:
+              Kami menawarkan dokumentasi dan pilihan paket untuk memudahkan keluarga merencanakan acara. Paket Anda sudah termasuk:
             </p>
             <div className="grid md:grid-cols-2 gap-4 my-8 not-prose">
               {benefits.map((benefit, i) => (
@@ -105,6 +109,10 @@ export default function AqiqahPurwokertoPage() {
             <p>
               Kami dengan bangga melayani seluruh area di Purwokerto Selatan, Purwokerto Barat, Purwokerto Timur, dan Purwokerto Utara. Selain itu, kami juga menjangkau seluruh area di Kabupaten Banyumas dan sekitarnya, termasuk Cilacap, Purbalingga, dan Banjarnegara. Tim armada kami berkomitmen untuk pengiriman yang tepat waktu.
             </p>
+
+            <h2>Harga dan pilihan porsi</h2>
+            <p>Bandingkan harga kambing jantan dan betina serta pilihan sate, bistik dan tengkleng pada <Link href="/#paket">daftar harga lengkap Farhan Aqiqah</Link>. Untuk menghitung porsi, lihat <Link href="/panduan-paket-aqiqah">panduan memilih paket aqiqah</Link>.</p>
+            <p>Di luar kota? Kami juga melayani <Link href="/aqiqah-banyumas">Kabupaten Banyumas</Link> dan <Link href="/aqiqah-purbalingga">Purbalingga</Link>.</p>
 
             <h2 id="kesimpulan">Kesimpulan: Pesan di Jasa Aqiqah Purwokerto Terbaik</h2>
             <p>

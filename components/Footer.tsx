@@ -37,6 +37,11 @@ export default function Footer() {
             <li><Link href="/#paket" className="hover:text-accent transition-colors">Paket Aqiqah</Link></li>
             <li><Link href="/blog" className="hover:text-accent transition-colors">Artikel Edukasi</Link></li>
             <li><Link href="/kontak" className="hover:text-accent transition-colors">Hubungi Kami</Link></li>
+            <li><Link href="/jasa-aqiqah" className="hover:text-accent transition-colors">Cara Pesan</Link></li>
+            <li><Link href="/panduan-paket-aqiqah" className="hover:text-accent transition-colors">Panduan Memilih Paket</Link></li>
+            <li><Link href="/aqiqah-purwokerto" className="hover:text-accent transition-colors">Paket Aqiqah Purwokerto</Link></li>
+            <li><Link href="/aqiqah-banyumas" className="hover:text-accent transition-colors">Aqiqah Banyumas</Link></li>
+            <li><Link href="/aqiqah-purbalingga" className="hover:text-accent transition-colors">Aqiqah Purbalingga</Link></li>
 			<li><Link href="https://onislam.web.id" className="hover:text-accent transition-colors">Artikel Islami</Link></li>
           </ul>
         </div>

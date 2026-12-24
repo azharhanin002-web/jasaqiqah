@@ -15,9 +15,9 @@ import { groq } from "next-sanity";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.jasaqiqah.my.id"),
 
-  title: "Jasa Aqiqah Purwokerto & Banyumas | Paket Murah, Gratis Antar",
+  title: { absolute: "Jasa Aqiqah Purwokerto & Banyumas | Farhan Aqiqah" },
 
-  description: "Jasa aqiqah Purwokerto & Banyumas terpercaya. Paket lengkap, harga murah, gratis antar, masakan lezat & sesuai syariat. Pesan mudah, konsultasi gratis via WhatsApp sekarang.",
+  description: "Farhan Aqiqah Purwokerto dan Banyumas. Paket kambing mulai Rp1,7 juta, pilihan sate, bistik dan tengkleng, dokumentasi serta konsultasi WhatsApp. Cek harga dan area antar." ,
 
   keywords: [
     "jasa aqiqah purwokerto",
@@ -150,11 +150,7 @@ export default async function Home() {
           "addressRegion": "Jawa Tengah",
           "addressCountry": "ID"
         },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": -7.4244,
-          "longitude": 109.2303
-        },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Farhan+Aqiqah+Purwokerto&query_place_id=ChIJd9Em0S5cZS4RlUl-17SJAdQ",
         // aggregateRating DIHAPUS: nilai 4.9 sebelumnya hardcode dan dihitung dari testimoni milik sendiri.
         // Google menganggap review "self-serving" bermasalah. Tambahkan lagi hanya jika berasal dari
         // ulasan asli yang bisa diverifikasi (mis. Google Maps).
@@ -214,7 +210,7 @@ export default async function Home() {
             <Star className="w-4 h-4 flex-shrink-0" fill="currentColor" /> Jasa Aqiqah Terpercaya
           </div>
           <h2 className="text-3xl md:text-5xl font-black text-primary mb-8 tracking-tighter leading-tight">
-            Layanan Jasa Aqiqah Purwokerto <br className="hidden md:block" /> & Banyumas Nomor Satu
+            Layanan Jasa Aqiqah Purwokerto <br className="hidden md:block" /> &amp; Banyumas Terpercaya
           </h2>
           <div className="group relative aspect-video max-w-4xl mx-auto rounded-[2rem] overflow-hidden shadow-2xl border border-gray-100">
             <Image 
@@ -231,12 +227,32 @@ export default async function Home() {
 
       <Features />
 
+      {/* Tautan layanan yang dapat ditemukan langsung oleh pengunjung dan mesin pencari. */}
+      <section aria-labelledby="area-layanan" className="bg-gray-50 py-14">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 id="area-layanan" className="text-3xl font-black text-primary">Area layanan Farhan Aqiqah</h2>
+          <p className="mt-3 text-gray-600">Berlokasi di Karangklesem, Purwokerto Selatan. Cek pilihan paket dan pengantaran di wilayah Anda.</p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            {[
+              { href: "/aqiqah-purwokerto", name: "Paket aqiqah Purwokerto", text: "Layanan untuk Purwokerto Selatan, Barat, Timur dan Utara." },
+              { href: "/aqiqah-banyumas", name: "Jasa aqiqah Banyumas", text: "Pengantaran ke Sokaraja, Ajibarang, Wangon dan sekitarnya." },
+              { href: "/aqiqah-purbalingga", name: "Jasa aqiqah Purbalingga", text: "Konsultasi paket dan pengiriman untuk keluarga di Purbalingga." },
+            ].map((area) => (
+              <Link key={area.href} href={area.href} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm hover:border-accent">
+                <h3 className="font-bold text-primary">{area.name}</h3>
+                <p className="mt-2 text-sm text-gray-600">{area.text}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
  {/* 3. PRICING SECTION (DEEP GOLDEN TWILIGHT - COMPACT) */}
 <section id="paket" className="py-24 bg-gradient-to-b from-[#0f0e0a] via-[#261a02] to-[#0f0e0a] relative overflow-hidden">
   <div className="max-w-5xl mx-auto px-6 relative z-10">
     <div className="text-center mb-16">
       <h2 className="text-3xl md:text-5xl font-black text-white tracking-tighter mb-3 uppercase">
-        Daftar Harga <span className="text-accent italic">Farhan Aqiqah</span>
+        Harga Paket <span className="text-accent italic">Farhan Aqiqah</span>
       </h2>
       <p className="text-accent/40 font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs border-y border-accent/20 inline-block py-2">
         Kualitas Premium di Setiap Hidangan
@@ -370,6 +386,16 @@ export default async function Home() {
 </section>
 
       <Gallery items={gallery} />
+      <section className="mx-auto max-w-6xl px-6 pt-14">
+        <article className="grid items-center gap-6 rounded-2xl border border-gray-200 p-6 sm:grid-cols-[180px_1fr]">
+          <Image src="/images/gallery-sate.jpg" alt="Sate kambing dari hidangan Farhan Aqiqah" width={360} height={240} sizes="(max-width: 640px) 100vw, 180px" className="h-32 w-full rounded-xl object-cover" />
+          <div>
+            <h2 className="text-xl font-black text-primary"><Link href="/panduan-paket-aqiqah" className="hover:text-accent">Panduan menghitung porsi dan memilih paket aqiqah</Link></h2>
+            <p className="mt-2 text-gray-600">Bandingkan pilihan sate dan bistik, jumlah porsi, serta tambahan nasi box sebelum memesan.</p>
+            <Link href="/panduan-paket-aqiqah" className="mt-3 inline-block font-bold text-primary underline">Baca panduan memilih paket</Link>
+          </div>
+        </article>
+      </section>
       <NewsSection posts={posts} />
       <Testimonials data={testimonials} />
 

@@ -9,7 +9,7 @@ import { applyAutoLinks } from "@/utils/applyAutoLinks";
 
 // --- 1. OPTIMASI SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Jasa Aqiqah Purwokerto & Banyumas Terbaik | Farhan Aqiqah",
+  title: "Cara Pesan & Layanan Farhan Aqiqah",
   description: "Cari jasa aqiqah Purwokerto yang syar'i, amanah, and lezat? Farhan Aqiqah menawarkan paket lengkap gratis ongkir dengan olahan masakan khas Sate KMC.",
   keywords: [
     "jasa aqiqah purwokerto",
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     "paket harga aqiqah banyumas",
     "kambing aqiqah purwokerto"
   ],
+  alternates: { canonical: "/jasa-aqiqah" },
   openGraph: {
     title: "Jasa Aqiqah Purwokerto & Banyumas Terpercaya - Farhan Aqiqah",
     description: "Layanan aqiqah premium beralamat di Karangklesem, Purwokerto Selatan. Praktis, higienis, dan sesuai syariat Islam.",
@@ -35,33 +36,16 @@ export default function JasaAqiqahPage() {
   // --- 2. INJEKSI SCHEMA JSON-LD ---
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Farhan Aqiqah - Jasa Aqiqah Purwokerto",
-    "image": "https://www.jasaqiqah.my.id/images/logo.png",
-    "@id": "https://www.jasaqiqah.my.id/#localbusiness",
+    "@type": "Service",
+    "@id": "https://www.jasaqiqah.my.id/jasa-aqiqah#service",
+    "name": "Layanan Farhan Aqiqah",
+    "serviceType": "Jasa aqiqah dan katering",
+    "provider": { "@id": "https://www.jasaqiqah.my.id/#organization" },
     "url": "https://www.jasaqiqah.my.id/jasa-aqiqah",
-    "telephone": "+62895324383400",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Jl. Lesanpura No. 17 RT 01/01 Karangklesem",
-      "addressLocality": "Purwokerto Selatan, Banyumas",
-      "addressRegion": "Jawa Tengah",
-      "postalCode": "53144",
-      "addressCountry": "ID"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": -7.4524, 
-      "longitude": 109.2431
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
-      ],
-      "opens": "08:00",
-      "closes": "20:00"
-    }
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Kabupaten Banyumas" },
+      { "@type": "AdministrativeArea", "name": "Kabupaten Purbalingga" }
+    ]
   };
 
   return (
@@ -84,7 +68,7 @@ export default function JasaAqiqahPage() {
             
             {/* PERBAIKAN UTAMA: Menambahkan class text-white langsung pada h1 agar teks bawaannya tidak menabrak kegelapan */}
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter max-w-3xl mx-auto leading-none mb-6 text-white">
-              Jasa Aqiqah <span className="text-amber-500">Purwokerto</span> & Banyumas
+              Cara Pesan <span className="text-amber-500">Aqiqah</span> di Farhan
             </h1>
             
             <p className="text-gray-200 font-medium text-sm md:text-base max-w-2xl mx-auto leading-relaxed opacity-90">

@@ -1,5 +1,16 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'jasaqiqah.my.id' }],
+        destination: 'https://www.jasaqiqah.my.id/:path*',
+        permanent: true,
+      },
+    ];
+  },
+
   // 1. Compiler Settings
   // Tetap diaktifkan agar Sanity Studio v3 berjalan lancar tanpa error.
   compiler: {
