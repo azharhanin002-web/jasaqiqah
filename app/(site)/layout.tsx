@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.jasaqiqah.my.id"),
   title: {
-    default: "Farhan Aqiqah - Jasa Aqiqah Purwokerto & Banyumas Nomor Satu",
+    default: "Farhan Aqiqah – Jasa Aqiqah Purwokerto & Banyumas",
     template: "%s | Farhan Aqiqah",
   },
   description: "Layanan jasa aqiqah Purwokerto & Banyumas terbaik. Masakan lezat, profesional, praktis, dan sesuai syariat. Pilihan tepat untuk akikah buah hati Anda.",
@@ -46,14 +46,14 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico" },
-      { url: "/icon.png", type: "image/png" },
+      { url: "/images/logo-farhan.png", type: "image/png" },
     ],
     apple: [
-      { url: "/apple-icon.png" },
+      { url: "/images/logo-farhan.png" },
     ],
   },
   openGraph: {
-    title: "Farhan Aqiqah - Layanan Jasa Aqiqah Purwokerto Nomor Satu",
+    title: "Farhan Aqiqah – Layanan Aqiqah Purwokerto",
     description: "Profesional, Praktis, dan Sesuai Syariat. Layanan aqiqah terpercaya untuk wilayah Banyumas dan sekitarnya.",
     url: "https://www.jasaqiqah.my.id",
     siteName: "Farhan Aqiqah",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Farhan Aqiqah Purwokerto & Banyumas",
-    description: "Jasa Aqiqah Nomor Satu dengan masakan lezat dan pelayanan profesional.",
+    description: "Jasa aqiqah dengan masakan lezat dan pelayanan profesional.",
     images: ["/images/og-image-large.png"],
   },
   robots: {

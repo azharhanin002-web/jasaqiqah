@@ -2,8 +2,10 @@ import { Metadata } from 'next';
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
-  title: 'Kontak Kami | Farhan Aqiqah Purwokerto',
-  description: 'Hubungi Jasa Aqiqah Amanah untuk konsultasi gratis mengenai paket aqiqah putra-putri Anda wilayah Purwokerto dan Banyumas.',
+  title: 'Kontak & Lokasi Workshop Purwokerto',
+  alternates: { canonical: '/kontak' },
+  openGraph: { title: 'Kontak & Lokasi Workshop Farhan Aqiqah', url: '/kontak', type: 'website' },
+  description: 'Hubungi Farhan Aqiqah untuk konsultasi gratis mengenai paket aqiqah putra-putri Anda wilayah Purwokerto dan Banyumas.',
 };
 
 export default function KontakPage() {
@@ -45,8 +47,8 @@ export default function KontakPage() {
                 <div>
                   <h3 className="text-lg font-black text-gray-900 uppercase tracking-tight mb-1">Lokasi Kantor</h3>
                   <p className="text-gray-600 leading-relaxed text-sm">
-                    Jl. Lesanpura No. 17 RT 01/01 Karangklesem, <br />
-                    Kec. Purwokerto Selatan, Kabupaten Banyumas, Jawa Tengah
+                    Jl. Lesanpura No. 17, Kalibiru, Karangklesem, <br />
+                    Kec. Purwokerto Selatan, Kabupaten Banyumas, Jawa Tengah 53145
                   </p>
                 </div>
               </div>
@@ -69,7 +71,7 @@ export default function KontakPage() {
             {/* MAP CONTAINER */}
             {/* MODIFIKASI: Mengubah bingkai luar container Peta dari rounded-[2.5rem] menjadi rounded-md */}
             <div className="bg-gray-50 rounded-md h-64 flex items-center justify-center border border-gray-200 overflow-hidden group hover:border-amber-500/30 transition-colors shadow-sm relative">
-              <iframe 
+              <iframe title="Peta lokasi workshop Farhan Aqiqah"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.1276514125684!2d109.2479343!3d-7.451127000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e655c2ed126d177%3A0xd40189b4d77e4995!2sAQIQAH%20PURWOKERTO!5e0!3m2!1sid!2sid!4v1779834637808!5m2!1sid!2sid" 
                 className="w-full h-full absolute inset-0"
                 style={{ border: 0 }} 

@@ -24,6 +24,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: baseUrl, priority: 1 },
     { url: `${baseUrl}/blog`, priority: 0.8 },
     { url: `${baseUrl}/kontak`, priority: 0.5 },
+    { url: `${baseUrl}/jasa-aqiqah`, priority: 0.7 },
+    { url: `${baseUrl}/panduan-paket-aqiqah`, priority: 0.8 },
     // PASTIKAN tiga halaman landing ini benar-benar ada (tidak 404). Hapus yang belum ada.
     { url: `${baseUrl}/aqiqah-purwokerto`, priority: 0.9 },
     { url: `${baseUrl}/aqiqah-banyumas`, priority: 0.9 },
