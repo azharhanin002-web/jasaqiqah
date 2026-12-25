@@ -135,8 +135,8 @@ export default async function Home() {
         },
         "hasMap": "https://www.google.com/maps/search/?api=1&query=Farhan+Aqiqah+Purwokerto&query_place_id=ChIJd9Em0S5cZS4RlUl-17SJAdQ",
         // aggregateRating DIHAPUS: nilai 4.9 sebelumnya hardcode dan dihitung dari testimoni milik sendiri.
-        // Google menganggap review "self-serving" bermasalah. Tambahkan lagi hanya jika berasal dari
-        // ulasan asli yang bisa diverifikasi (mis. Google Maps).
+        // Halaman bisnis sendiri tidak memenuhi syarat rich result bintang ulasan,
+        // termasuk ketika memakai widget pihak ketiga. Arahkan pembaca ke Google Maps.
         "areaServed": [
           { "@type": "AdministrativeArea", "name": "Kabupaten Banyumas" },
           { "@type": "AdministrativeArea", "name": "Kabupaten Cilacap" },
@@ -336,8 +336,13 @@ export default async function Home() {
       </div>
     </div>
 
+    <div className="mx-auto mb-8 max-w-4xl rounded-2xl border border-white/15 bg-white/5 p-5 text-center">
+      <Link href="/aqiqah-purwokerto#simulasi-porsi" className="font-bold text-accent underline">Simulasikan paket sesuai target porsi</Link>
+      <p className="mt-2 text-sm text-white/80">Bandingkan contoh jumlah olahan dan harga paket kambing sebelum konsultasi.</p>
+    </div>
+
     {/* PAKET NASI BOX (DARK GLASS) */}
-    <div className="max-w-4xl mx-auto bg-white/[0.03] backdrop-blur-2xl rounded-[2.5rem] p-8 md:p-12 flex flex-col md:flex-row items-center gap-10 shadow-2xl border border-white/10 relative overflow-hidden">
+    <div id="nasi-box" className="scroll-mt-28 max-w-4xl mx-auto bg-white/[0.03] backdrop-blur-2xl rounded-[2.5rem] p-8 md:p-12 flex flex-col md:flex-row items-center gap-10 shadow-2xl border border-white/10 relative overflow-hidden">
       <div className="w-full md:w-1/3 text-center md:text-left">
         <p className="text-accent font-black text-[10px] uppercase tracking-[0.5em] mb-1">Harga</p>
         <h3 className="text-white text-3xl font-black uppercase tracking-tighter leading-none mb-3">PAKET NASI BOX</h3>
