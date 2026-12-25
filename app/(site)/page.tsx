@@ -7,7 +7,7 @@ import Features from "@/components/Features";
 import Gallery from "@/components/Gallery";
 import NewsSection from "@/components/NewsSection";
 import Testimonials from "@/components/Testimonials";
-import { MessageCircle, Star, Facebook, Instagram, TrendingUp, CheckCircle2 } from "lucide-react";
+import { MessageCircle, Star, CheckCircle2 } from "lucide-react";
 
 // --- INTEGRASI SANITY ---
 import { client } from "@/sanity/lib/client";
@@ -411,11 +411,7 @@ export default async function Home() {
             <Link href="https://wa.me/62895324383400" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-4 bg-primary text-white px-12 py-6 rounded-2xl font-black uppercase text-xs tracking-widest shadow-2xl hover:scale-105 transition-all">
               <MessageCircle size={20} /> Konsultasi Lewat WhatsApp
             </Link>
-            <div className="flex gap-6 mt-4">
-              <Link href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all shadow-lg"><Facebook size={20} /></Link>
-              <Link href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all shadow-lg"><Instagram size={20} /></Link>
-              <Link href="https://tiktok.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all shadow-lg"><TrendingUp size={20} /></Link>
-            </div>
+            <Link href="/kontak" className="text-primary font-bold underline">Lokasi dan jam workshop</Link>
           </div>
         </div>
       </section>

@@ -133,6 +133,8 @@ export default function AqiqahPurwokertoPage() {
               Masakan yang lezat adalah bentuk penghormatan terbaik untuk tamu undangan dan kerabat. Tim koki kami ahli dalam mengolah daging kambing menjadi hidangan tanpa bau prengus, empuk, dan kaya bumbu. Pilihan menu favorit kami meliputi Sate, Tengkleng, dan Bistik yang autentik.
             </p>
 
+            <p>Kenali pengalaman tim pengolah hidangan kami melalui <Link href="/blog/dari-sate-kmc-ke-farhan-aqiqah-kualitas-rasa-dari-tim-yang-sama">kisah dapur Sate KMC dan Farhan Aqiqah</Link>.</p>
+
             <h3 id="praktis">3. Pelayanan Praktis & Lengkap</h3>
             <p>
               Keluarga modern membutuhkan layanan yang serba praktis. Farhan Aqiqah menawarkan paket lengkap "Siap Antar". Kami tidak hanya menyiapkan masakan, tetapi juga paket Nasi Box premium yang higienis, lengkap dengan buah semangka atau pisang sebagai pencuci mulut.
@@ -170,6 +172,30 @@ export default function AqiqahPurwokertoPage() {
           </div>
         </article>
 
+        <section className="bg-gray-50 border-y border-gray-100 py-12 md:py-16" aria-labelledby="pertanyaan-paket">
+          <div className="max-w-4xl mx-auto px-6">
+            <h2 id="pertanyaan-paket" className="text-2xl md:text-3xl font-black text-primary mb-6">Pertanyaan sebelum memesan aqiqah</h2>
+            <div className="space-y-3">
+              {[
+                { q: "Apakah harga paket di atas sudah termasuk nasi box?", a: "Contoh harga menunjukkan paket kambing dan jumlah sate atau bistik dengan tengkleng. Tanyakan isi, jumlah dan biaya nasi box yang Anda butuhkan kepada admin sebelum memesan." },
+                { q: "Bagaimana memastikan jumlah hidangan sesuai jumlah tamu?", a: "Hitung penerima dan cadangan terlebih dahulu. Sate dihitung per tusuk, sedangkan bistik dan tengkleng dihitung per porsi. Gunakan panduan menghitung porsi, lalu konfirmasikan pengemasan dengan admin." },
+                { q: "Kapan bisa konsultasi langsung di workshop?", a: "Workshop di Jl. Lesanpura No. 17, Karangklesem, buka setiap hari pukul 08.00–20.00 WIB. WhatsApp tetap tersedia 24 jam." },
+                { q: "Bagaimana mengetahui biaya pengiriman?", a: "Sebutkan kecamatan, waktu dan jumlah titik antar saat berkonsultasi. Admin akan mengonfirmasi jadwal serta biaya pengiriman yang berlaku sebelum pesanan disepakati." },
+              ].map((faq) => (
+                <details key={faq.q} className="rounded-xl bg-white border border-gray-200 p-5">
+                  <summary className="font-bold text-primary cursor-pointer">{faq.q}</summary>
+                  <p className="mt-3 text-gray-700 leading-relaxed">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+              <Link href="/panduan-paket-aqiqah" className="font-bold text-primary underline">Panduan menghitung porsi</Link>
+              <Link href="/kontak" className="font-bold text-primary underline">Lokasi dan jam workshop</Link>
+              <a href={konsultasi} target="_blank" rel="noopener noreferrer" className="font-bold text-primary underline">Minta estimasi paket</a>
+            </div>
+          </div>
+        </section>
+
         {/* 3. FINAL CTA SECTION (STYLING MODERN GOLD) */}
         <section className="py-24 bg-gradient-to-b from-[#0f0e0a] via-[#261a02] to-[#0f0e0a] text-center relative overflow-hidden">
           <div className="max-w-4xl mx-auto px-6 relative z-10 space-y-8">
@@ -181,7 +207,7 @@ export default function AqiqahPurwokertoPage() {
               Punya pertanyaan mengenai pemilihan kambing jantan, harga betina, atau area pengiriman di luar Purwokerto? Tim kami siap menjawabnya melalui WhatsApp dalam hitungan menit.
             </p>
             <div className="flex flex-col items-center gap-6 pt-6">
-              <Link href="https://wa.me/62895324383400" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-4 bg-accent text-[#0f0e0a] px-12 py-6 rounded-2xl font-black uppercase text-xs tracking-widest shadow-2xl hover:scale-105 transition-all">
+              <Link href={konsultasi} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-4 bg-accent text-[#0f0e0a] px-12 py-6 rounded-2xl font-black uppercase text-xs tracking-widest shadow-2xl hover:scale-105 transition-all">
                 <MessageCircle size={20} /> CHAT ADMIN FARHAN AQIQAH
               </Link>
               <p className="text-accent text-[10px] uppercase font-bold tracking-widest">Sesuai Brosur: Sate, Tengkleng, Bistik</p>

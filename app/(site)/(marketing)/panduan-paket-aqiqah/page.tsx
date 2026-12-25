@@ -22,6 +22,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: ["/images/gallery-sate.jpg"] },
 };
 
+const konsultasi = "https://wa.me/62895324383400?text=" + encodeURIComponent(
+  "Assalamu'alaikum, saya ingin konsultasi paket aqiqah. Tanggal acara: ...; Kecamatan: ...; Perkiraan jumlah nasi box: ...; Pilihan menu (sate/bistik/belum tahu): ...; Mohon rincian paket, tambahan nasi box dan ongkir."
+);
+
 const examples = [
   { box: 50, sate: 250, tengkleng: 50 },
   { box: 60, sate: 300, tengkleng: 60 },
@@ -89,7 +93,7 @@ export default function PanduanPaketAqiqah() {
         </div>
         <aside className="mt-10 rounded-2xl bg-gray-50 p-6 text-center">
           <h2 className="text-xl font-black text-primary">Konsultasikan jumlah porsi kebutuhan acara Anda</h2>
-          <a href="https://wa.me/62895324383400" className="mt-4 inline-block rounded-xl bg-primary px-6 py-3 font-bold text-white">Tanya Paket Lewat WhatsApp</a>
+          <a href={konsultasi} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-xl bg-primary px-6 py-3 font-bold text-white">Tanya Paket Lewat WhatsApp</a>
         </aside>
       </article>
     </>
