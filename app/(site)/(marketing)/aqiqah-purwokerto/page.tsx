@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { hargaJantan, hargaBetina } from "@/lib/harga-aqiqah";
-import Header from "@/components/Header";
 import { CheckCircle2, MessageCircle, TrendingUp, Users, ChefHat } from "lucide-react";
 
 // --- SEO & METADATA (Spesifik untuk Halaman Aqiqah Purwokerto) ---
@@ -43,10 +42,7 @@ const konsultasi = "https://wa.me/62895324383400?text=" + encodeURIComponent(
 export default function AqiqahPurwokertoPage() {
   return (
     <>
-      {/* Memanggil Header dengan varian light agar teks berwarna hitam di bg putih */}
-      <Header variant="light" /> 
-
-      <main className="w-full bg-white overflow-hidden">
+      <div className="w-full bg-white overflow-hidden">
         
         {/* 1. HERO SECTION (SIMPLE & OPTIMIZED) */}
         <section className="pt-28 pb-10 bg-gray-50 border-b border-gray-100">
@@ -192,7 +188,7 @@ export default function AqiqahPurwokertoPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

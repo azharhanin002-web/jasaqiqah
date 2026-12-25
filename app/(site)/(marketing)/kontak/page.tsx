@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import Header from "@/components/Header";
+import { MessageCircle, Navigation } from "lucide-react";
 
 export const metadata: Metadata = {
   title: 'Kontak & Lokasi Workshop Purwokerto',
@@ -11,13 +11,7 @@ export const metadata: Metadata = {
 export default function KontakPage() {
   return (
     <>
-      {/* 1. FIXED HEADER WRAPPER */}
-      <div className="w-full relative z-50 bg-[#0f0e0a] h-20 [&_header]:bg-[#0f0e0a] [&_nav]:bg-[#0f0e0a]">
-        <Header variant="dark" />
-      </div>
-
-      {/* 2. MAIN CONTENT AREA */}
-      <main className="pt-16 pb-24 bg-white">
+      <div className="pt-36 pb-24 bg-white">
         <div className="container mx-auto px-6 max-w-4xl">
           
           {/* JUDUL UTAMA */}
@@ -30,6 +24,25 @@ export default function KontakPage() {
             <p className="text-gray-500 font-medium text-sm md:text-base max-w-xl mx-auto leading-relaxed">
               Kami siap membantu Ayah & Bunda kapan saja untuk mewujudkan ibadah aqiqah buah hati yang amanah, praktis, dan sesuai syariat.
             </p>
+          </div>
+
+          <div className="mb-12 flex flex-col sm:flex-row items-stretch sm:justify-center gap-3">
+            <a
+              href="https://wa.me/62895324383400"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 font-bold text-white hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              <MessageCircle size={20} aria-hidden="true" /> Konsultasi lewat WhatsApp
+            </a>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=Farhan+Aqiqah+Purwokerto&destination_place_id=ChIJd9Em0S5cZS4RlUl-17SJAdQ"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary px-6 py-4 font-bold text-primary hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              <Navigation size={20} aria-hidden="true" /> Buka petunjuk arah
+            </a>
           </div>
 
           <div className="grid md:grid-cols-2 gap-12 items-start">
@@ -45,7 +58,7 @@ export default function KontakPage() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-gray-900 uppercase tracking-tight mb-1">Lokasi Kantor</h3>
+                  <h2 className="text-lg font-black text-gray-900 uppercase tracking-tight mb-1">Lokasi Kantor</h2>
                   <p className="text-gray-600 leading-relaxed text-sm">
                     Jl. Lesanpura No. 17, Kalibiru, Karangklesem, <br />
                     Kec. Purwokerto Selatan, Kabupaten Banyumas, Jawa Tengah 53145
@@ -61,7 +74,7 @@ export default function KontakPage() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-gray-900 uppercase tracking-tight mb-1">Jam Operasional</h3>
+                  <h2 className="text-lg font-black text-gray-900 uppercase tracking-tight mb-1">Jam Operasional</h2>
                   <p className="text-gray-600 text-sm">Senin - Minggu: 08.00 - 20.00 WIB</p>
                   <p className="text-amber-600 text-[10px] font-bold uppercase mt-1 tracking-wider">*Layanan Chat WA Aktif 24 Jam</p>
                 </div>
@@ -83,7 +96,7 @@ export default function KontakPage() {
 
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

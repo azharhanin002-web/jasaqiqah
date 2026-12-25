@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import Header from "@/components/Header";
 import { CheckCircle2, MessageCircle, Star, ShieldCheck, Utensils, Truck } from "lucide-react";
 
 // --- SEO & METADATA (Spesifik untuk Wilayah Banyumas) ---
@@ -43,9 +42,7 @@ export default function AqiqahBanyumasPage() {
 
   return (
     <>
-      <Header variant="light" />
-
-      <main className="w-full bg-white overflow-hidden">
+      <div className="w-full bg-white overflow-hidden">
         <script id="structured-data-banyumas" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
         {/* 1. HERO SECTION */}
@@ -201,7 +198,7 @@ export default function AqiqahBanyumasPage() {
             <Link href="/kontak" className="font-bold text-primary underline">Kontak workshop</Link>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

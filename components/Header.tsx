@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -14,21 +15,24 @@ const navLinks = [
   { name: "Kontak", href: "/kontak" },
 ];
 
-interface HeaderProps {
-  variant?: "light" | "dark";
-}
+const lightHeaderPaths = new Set([
+  "/aqiqah-purwokerto", "/aqiqah-banyumas", "/aqiqah-purbalingga"
+]);
 
-export default function Header({ variant = "dark" }: HeaderProps) {
+export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const isLight = variant === "light";
+  const pathname = usePathname()?.replace(/\/$/, "") || "/";
+  const isLight = lightHeaderPaths.has(pathname);
+  const isContact = pathname === "/kontak";
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -40,7 +44,9 @@ export default function Header({ variant = "dark" }: HeaderProps) {
           ? isLight 
             ? "bg-white/95 backdrop-blur-md py-3 border-b border-gray-100 shadow-md" // Header Putih saat scroll di hal. putih
             : "bg-primary/95 backdrop-blur-md py-3 border-b border-accent/20 shadow-xl"
-          : "bg-transparent py-6"
+          : isContact
+            ? "bg-[#0f0e0a] py-6"
+            : "bg-transparent py-6"
       )}
     >
       <div className="max-w-6xl mx-auto px-6 flex justify-between items-center">
@@ -71,7 +77,7 @@ export default function Header({ variant = "dark" }: HeaderProps) {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -107,7 +113,10 @@ export default function Header({ variant = "dark" }: HeaderProps) {
             isLight ? "text-black" : "text-white"
           )}
           onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle Menu"
+          type="button"
+          aria-label={isOpen ? "Tutup menu" : "Buka menu"}
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? "navigasi-mobile" : undefined}
         >
           {isOpen ? <X size={28} className="text-accent" /> : <Menu size={28} />}
         </button>
@@ -116,7 +125,9 @@ export default function Header({ variant = "dark" }: HeaderProps) {
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <motion.nav
+            id="navigasi-mobile"
+            aria-label="Navigasi seluler"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -152,7 +163,7 @@ export default function Header({ variant = "dark" }: HeaderProps) {
                 Chat WhatsApp
               </a>
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>
