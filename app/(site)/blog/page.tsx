@@ -82,7 +82,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   const categoriesList = ["Semua", ...allCategories];
 
   return (
-    <main className="w-full bg-white min-h-screen pb-24">
+    <div className="w-full bg-white min-h-screen pb-24">
       
       {/* 1. HERO SECTION */}
       <section className="relative w-full bg-primary pt-40 pb-24 overflow-hidden">
@@ -255,6 +255,6 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }

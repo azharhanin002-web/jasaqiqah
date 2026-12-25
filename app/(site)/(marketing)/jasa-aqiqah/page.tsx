@@ -55,7 +55,7 @@ export default function JasaAqiqahPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <main className="w-full bg-white min-h-screen pb-24">
+      <div className="w-full bg-white min-h-screen pb-24">
         
         {/* SECTION 1: HERO HEADER */}
         <section className="bg-gradient-to-b from-[#0f0e0a] to-[#1a1305] text-white pt-36 pb-24 relative overflow-hidden">
@@ -183,7 +183,7 @@ export default function JasaAqiqahPage() {
           </div>
         </section>
 
-      </main>
+      </div>
     </>
   );
 }

@@ -84,7 +84,7 @@ export default function Footer() {
             </p>
             <p className="flex items-center gap-4 font-black text-white text-base">
               <Phone size={18} className="text-accent flex-shrink-0" />
-              0895-3243-83400
+              <a href="tel:+62895324383400" className="hover:text-accent hover:underline">0895-3243-83400</a>
             </p>
           </div>
         </div>
