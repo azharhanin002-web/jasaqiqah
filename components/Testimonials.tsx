@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import { Star, Quote, ChevronRight } from "lucide-react";
 import { urlFor } from "@/sanity/lib/image";
+import { farhanMaps } from "@/lib/farhan-maps";
 
 interface Testimonial {
   name: string;
@@ -29,17 +30,9 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
             </h2>
           </div>
           
-          <div className="flex items-center gap-4 bg-white/5 border border-white/10 px-6 py-4 rounded-2xl backdrop-blur-md">
-            <div className="text-right">
-              <p className="text-2xl font-black text-white leading-none">4.9/5</p>
-              <p className="text-[9px] font-black uppercase tracking-widest text-accent mt-1">Excellent Rating</p>
-            </div>
-            <div className="flex text-accent gap-0.5">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={16} fill="currentColor" />
-              ))}
-            </div>
-          </div>
+          <a href={farhanMaps} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-white/5 px-5 py-4 font-bold text-white hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent">
+            Baca ulasan Farhan Aqiqah di Google Maps <ChevronRight size={18} aria-hidden="true" />
+          </a>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -74,9 +67,6 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
               
               <div className="flex flex-col justify-between">
                 <div>
-                  <div className="flex text-accent mb-4 gap-0.5">
-                    {[...Array(5)].map((_, i) => <Star key={i} size={12} fill="currentColor" />)}
-                  </div>
                   <p className="text-white/70 group-hover:text-primary/80 italic text-sm md:text-base leading-relaxed font-medium mb-6">
                     "{item.text}"
                   </p>
