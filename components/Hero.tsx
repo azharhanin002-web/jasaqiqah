@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { MessageCircle, ArrowRight, Star } from "lucide-react";
+import { farhanMaps } from "@/lib/farhan-maps";
 
 export default function Hero() {
   return (
@@ -76,18 +77,11 @@ export default function Hero() {
                 />
               </div>
 
-              {/* Rating Pelanggan */}
-              <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 lg:-left-12 lg:translate-x-0 bg-white p-5 rounded-[2rem] shadow-2xl z-20 min-w-[220px] hidden sm:block border border-gray-100">
-                 <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-accent/20 rounded-2xl flex items-center justify-center text-accent">
-                      <Star size={24} fill="currentColor" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] uppercase font-bold text-gray-400 tracking-widest leading-none mb-1">Rating Pelanggan</p>
-                      <p className="text-xl font-black text-primary leading-none">4.9/5.0</p>
-                    </div>
-                 </div>
-              </div>
+              {/* Tautan ulasan, tanpa angka rating statis */}
+              <a href={farhanMaps} target="_blank" rel="noopener noreferrer" className="absolute -bottom-8 left-1/2 -translate-x-1/2 lg:-left-12 lg:translate-x-0 bg-white p-5 rounded-[2rem] shadow-2xl z-20 min-w-[220px] hidden sm:flex items-center gap-4 border border-gray-100 hover:border-accent focus-visible:ring-2 focus-visible:ring-accent">
+                <span className="w-12 h-12 bg-accent/20 rounded-2xl flex items-center justify-center text-primary"><Star size={24} aria-hidden="true" /></span>
+                <span><span className="block text-xs font-bold text-gray-600">Ulasan pelanggan</span><span className="block font-black text-primary underline">Baca di Google Maps</span></span>
+              </a>
             </div>
           </div>
 

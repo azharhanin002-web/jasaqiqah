@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import SimulasiPorsi from "@/components/SimulasiPorsi";
 import { hargaJantan, hargaBetina } from "@/lib/harga-aqiqah";
 import { CheckCircle2, MessageCircle, TrendingUp, Users, ChefHat } from "lucide-react";
 
@@ -59,6 +60,7 @@ export default function AqiqahPurwokertoPage() {
             </Link>
             <div className="mt-5 flex flex-wrap justify-center gap-4">
               <Link href="#harga-paket" className="font-bold text-primary underline">Bandingkan harga dan pilihan porsi</Link>
+              <Link href="#simulasi-porsi" className="font-bold text-primary underline">Simulasi porsi aqiqah</Link>
               <Link href="/kontak" className="font-bold text-primary underline">Lokasi workshop &amp; kontak</Link>
             </div>
           </div>
@@ -102,6 +104,8 @@ export default function AqiqahPurwokertoPage() {
             </div>
           </div>
         </section>
+
+        <SimulasiPorsi />
 
         {/* 2. ARTIKEL UTAMA (SEMANTIC HTML) */}
         <article className="py-24">
