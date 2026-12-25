@@ -1,5 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { hargaJantan, hargaBetina } from "@/lib/harga-aqiqah";
 import Header from "@/components/Header";
 import { CheckCircle2, MessageCircle, TrendingUp, Users, ChefHat } from "lucide-react";
 
@@ -29,6 +31,15 @@ const benefits = [
   { icon: TrendingUp, text: "Bonus Lengkap: Sertifikat, Dokumentasi, Souvenir" },
 ];
 
+// Pilihan awal mengikuti sumber data harga yang sama dengan halaman beranda.
+const paketAwal = [
+  { nama: "Kambing Betina", ...hargaBetina[0] },
+  { nama: "Kambing Jantan", ...hargaJantan[0] },
+];
+const konsultasi = "https://wa.me/62895324383400?text=" + encodeURIComponent(
+  "Assalamu'alaikum, saya ingin konsultasi paket aqiqah Purwokerto. Tanggal acara: ...; kecamatan: ...; jumlah nasi box: ...; pilihan menu: ..."
+);
+
 export default function AqiqahPurwokertoPage() {
   return (
     <>
@@ -38,21 +49,60 @@ export default function AqiqahPurwokertoPage() {
       <main className="w-full bg-white overflow-hidden">
         
         {/* 1. HERO SECTION (SIMPLE & OPTIMIZED) */}
-        <section className="pt-32 pb-16 bg-gray-50 border-b border-gray-100">
+        <section className="pt-28 pb-10 bg-gray-50 border-b border-gray-100">
           <div className="max-w-6xl mx-auto px-6 text-center">
             <p className="text-accent font-black text-xs md:text-sm uppercase tracking-[0.3em] mb-4">Solusi Ibadah Buah Hati</p>
-            <h1 className="text-4xl md:text-6xl font-black text-primary mb-8 tracking-tighter leading-tight">
+            <h1 className="text-4xl md:text-6xl font-black text-primary mb-4 tracking-tighter leading-tight">
               Paket Aqiqah <br className="hidden md:block" /> Purwokerto
             </h1>
-            <p className="max-w-3xl mx-auto text-gray-500 font-medium leading-relaxed mb-12">
-              Farhan Aqiqah melayani keluarga di empat kecamatan Purwokerto dari workshop di Karangklesem. Pilih paket kambing, menu sate atau bistik dan tengkleng, serta tambahan nasi box sesuai kebutuhan acara.
+            <p className="max-w-3xl mx-auto text-gray-500 font-medium leading-relaxed mb-6">
+              Farhan Aqiqah melayani empat kecamatan Purwokerto dari workshop di Karangklesem. Paket kambing mulai <strong className="text-primary">Rp{hargaBetina[0].p} juta</strong>, dengan pilihan sate atau bistik dan tengkleng, serta tambahan nasi box sesuai kebutuhan acara.
             </p>
-            <Link href="https://wa.me/62895324383400" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-4 bg-primary text-white px-10 py-5 rounded-2xl font-black uppercase text-xs tracking-widest shadow-2xl hover:scale-105 transition-all">
+            <Link href={konsultasi} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-4 bg-primary text-white px-10 py-5 rounded-2xl font-black uppercase text-xs tracking-widest shadow-2xl hover:scale-105 transition-all">
               <MessageCircle size={18} /> Konsultasi Gratis Sekarang
             </Link>
             <div className="mt-5 flex flex-wrap justify-center gap-4">
-              <Link href="/#paket" className="font-bold text-primary underline">Lihat harga paket mulai Rp1,7 juta</Link>
+              <Link href="#harga-paket" className="font-bold text-primary underline">Bandingkan harga dan pilihan porsi</Link>
               <Link href="/kontak" className="font-bold text-primary underline">Lokasi workshop &amp; kontak</Link>
+            </div>
+          </div>
+        </section>
+
+        <section id="harga-paket" aria-labelledby="judul-harga-paket" className="scroll-mt-24 bg-white py-10 md:py-14">
+          <div className="mx-auto max-w-6xl px-6">
+            <h2 id="judul-harga-paket" className="text-2xl md:text-3xl font-black text-primary tracking-tight">Harga paket aqiqah Purwokerto</h2>
+            <p className="mt-2 mb-6 text-gray-600">Dua contoh paket awal dari daftar harga Farhan Aqiqah. Pilih salah satu kombinasi menu di setiap paket.</p>
+            <div className="grid gap-5 lg:grid-cols-[2fr_1fr] items-start">
+              <div className="grid gap-4 sm:grid-cols-2">
+                {paketAwal.map((paket) => (
+                  <div key={paket.nama} className="rounded-2xl border border-gray-200 bg-gray-50 p-5">
+                    <h3 className="font-bold text-lg text-primary">{paket.nama}</h3>
+                    <p className="mt-1 font-black text-2xl text-primary">Rp{paket.p} juta</p>
+                    <div className="mt-4 space-y-2 text-sm text-gray-700">
+                      <p><strong>{paket.sate} sate</strong> + {paket.tengkleng} tengkleng</p>
+                      <p className="text-xs font-bold uppercase tracking-wider text-accent">atau</p>
+                      <p><strong>{paket.bistik} bistik</strong> + {paket.tengkleng} tengkleng</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <figure className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
+                <Image
+                  src="https://cdn.sanity.io/images/nr91ekf5/production/bc59576c3e2fb9c715c92fe7a72205d1a2536eac-1280x720.png?w=640&auto=format"
+                  width={640}
+                  height={360}
+                  sizes="(max-width: 1023px) calc(100vw - 48px), 360px"
+                  alt="Dus Farhan Aqiqah, nasi box, dan wadah hidangan yang sedang dikemas"
+                  className="h-auto w-full"
+                />
+                <figcaption className="px-4 py-3 text-xs text-gray-600">Dokumentasi pengemasan Farhan Aqiqah.</figcaption>
+              </figure>
+            </div>
+            <p className="mt-5 text-sm text-gray-700">Perlu nasi box? Konfirmasikan isi, jumlah, biaya tambahan, ketersediaan menu dan pengantaran kepada admin sebelum memesan.</p>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+              <Link href="/#paket" className="font-bold text-primary underline">Lihat semua harga paket</Link>
+              <Link href="/panduan-paket-aqiqah" className="font-bold text-primary underline">Panduan menghitung porsi</Link>
+              <Link href={konsultasi} target="_blank" rel="noopener noreferrer" className="font-bold text-primary underline">Tanyakan estimasi pesanan lewat WhatsApp</Link>
             </div>
           </div>
         </section>
@@ -66,7 +116,7 @@ export default function AqiqahPurwokertoPage() {
               Purwokerto, sebagai pusat Kabupaten Banyumas, memiliki banyak pilihan layanan aqiqah. Namun, aqiqah bukan sekadar memesan makanan. Ini adalah ibadah yang memiliki ketetapan hukum fiqih. Salah dalam pemilihan hewan, proses penyembelihan, atau pengolahan masakan dapat berisiko pada keabsahan ibadah tersebut.
             </p>
             <p>
-              Oleh karena itu, memilih Jasa Aqiqah Purwokerto yang **profesional** dan **sesuai syariat** adalah prioritas utama. Anda berhak mendapatkan ketenangan pikiran bahwa ibadah Anda dikelola oleh tim yang ahli dan amanah.
+              Oleh karena itu, memilih Jasa Aqiqah Purwokerto yang <strong>profesional</strong> dan <strong>sesuai syariat</strong> adalah prioritas utama. Anda berhak mendapatkan ketenangan pikiran bahwa ibadah Anda dikelola oleh tim yang ahli dan amanah.
             </p>
 
             <blockquote className="bg-[#fcf8e8] p-8 rounded-3xl border border-accent/20 my-12">
@@ -110,8 +160,8 @@ export default function AqiqahPurwokertoPage() {
               Kami dengan bangga melayani seluruh area di Purwokerto Selatan, Purwokerto Barat, Purwokerto Timur, dan Purwokerto Utara. Selain itu, kami juga menjangkau seluruh area di Kabupaten Banyumas dan sekitarnya, termasuk Cilacap, Purbalingga, dan Banjarnegara. Tim armada kami berkomitmen untuk pengiriman yang tepat waktu.
             </p>
 
-            <h2>Harga dan pilihan porsi</h2>
-            <p>Bandingkan harga kambing jantan dan betina serta pilihan sate, bistik dan tengkleng pada <Link href="/#paket">daftar harga lengkap Farhan Aqiqah</Link>. Untuk menghitung porsi, lihat <Link href="/panduan-paket-aqiqah">panduan memilih paket aqiqah</Link>.</p>
+            <h2>Persiapan pengantaran aqiqah</h2>
+            <p>Setelah memilih paket, gunakan <Link href="/blog/checklist-pengiriman-nasi-box-aqiqah-purwokerto">checklist pengiriman nasi box aqiqah di Purwokerto</Link> untuk menyiapkan jadwal, alamat dan jumlah hidangan.</p>
             <p>Di luar kota? Kami juga melayani <Link href="/aqiqah-banyumas">Kabupaten Banyumas</Link> dan <Link href="/aqiqah-purbalingga">Purbalingga</Link>.</p>
 
             <h2 id="kesimpulan">Kesimpulan: Pesan di Jasa Aqiqah Purwokerto Terbaik</h2>
