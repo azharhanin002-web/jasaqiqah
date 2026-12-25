@@ -77,9 +77,9 @@ export default function AqiqahPurwokertoPage() {
                     <h3 className="font-bold text-lg text-primary">{paket.nama}</h3>
                     <p className="mt-1 font-black text-2xl text-primary">Rp{paket.p} juta</p>
                     <div className="mt-4 space-y-2 text-sm text-gray-700">
-                      <p><strong>{paket.sate} sate</strong> + {paket.tengkleng} tengkleng</p>
+                      <p><strong>{paket.sate} tusuk sate</strong> + {paket.tengkleng} porsi tengkleng</p>
                       <p className="text-xs font-bold uppercase tracking-wider text-accent">atau</p>
-                      <p><strong>{paket.bistik} bistik</strong> + {paket.tengkleng} tengkleng</p>
+                      <p><strong>{paket.bistik} porsi bistik</strong> + {paket.tengkleng} porsi tengkleng</p>
                     </div>
                   </div>
                 ))}

@@ -127,7 +127,7 @@ export default function AqiqahPurbalinggaPage() {
                         <div className="flex-1 p-5 flex flex-col justify-center gap-2">
                           <div className="flex items-center gap-2 text-white/80 text-xs font-bold uppercase tracking-tight">
                             <CheckCircle2 size={16} className="text-red-500" />
-                            <span>{item.sate} Sate + {item.tengkleng} Tengkleng</span>
+                            <span>{item.sate} tusuk sate + {item.tengkleng} porsi tengkleng</span>
                           </div>
                           
                           {/* PENAMBAHAN KATA "ATAU" DENGAN EMAS MENYALA */}
@@ -141,7 +141,7 @@ export default function AqiqahPurbalinggaPage() {
 
                           <div className="flex items-center gap-2 text-white/80 text-xs font-bold uppercase tracking-tight">
                             <CheckCircle2 size={16} className="text-red-500" />
-                            <span>{item.bistik} Bistik + {item.tengkleng} Tengkleng</span>
+                            <span>{item.bistik} porsi bistik + {item.tengkleng} porsi tengkleng</span>
                           </div>
                         </div>
                       </div>

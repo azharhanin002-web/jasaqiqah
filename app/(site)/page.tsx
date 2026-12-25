@@ -260,7 +260,7 @@ export default async function Home() {
                 <div className="flex-1 p-4 flex flex-col justify-center gap-2">
                   <div className="flex items-center gap-2 text-white/80 text-[12px] font-bold">
                     <CheckCircle2 size={15} className="text-red-500 shrink-0" />
-                    <span>{item.sate} Sate + {item.tengkleng} Tengkleng</span>
+                    <span>{item.sate} tusuk sate + {item.tengkleng} porsi tengkleng</span>
                   </div>
                   
                   {/* UPDATE: ATAU EMAS MENYALA */}
@@ -274,7 +274,7 @@ export default async function Home() {
 
                   <div className="flex items-center gap-2 text-white/80 text-[12px] font-bold">
                     <CheckCircle2 size={15} className="text-red-500 shrink-0" />
-                    <span>{item.bistik} Bistik + {item.tengkleng} Tengkleng</span>
+                    <span>{item.bistik} porsi bistik + {item.tengkleng} porsi tengkleng</span>
                   </div>
                 </div>
               </div>
@@ -313,7 +313,7 @@ export default async function Home() {
               <div className="flex-1 p-4 flex flex-col justify-center gap-2">
                 <div className="flex items-center gap-2 text-white/80 text-[12px] font-bold">
                   <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
-                  <span>{item.sate} Sate + {item.tengkleng} Tengkleng</span>
+                  <span>{item.sate} tusuk sate + {item.tengkleng} porsi tengkleng</span>
                 </div>
 
                 {/* UPDATE: ATAU EMAS MENYALA */}
@@ -327,7 +327,7 @@ export default async function Home() {
 
                 <div className="flex items-center gap-2 text-white/80 text-[12px] font-bold">
                   <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
-                  <span>{item.bistik} Bistik + {item.tengkleng} Tengkleng</span>
+                  <span>{item.bistik} porsi bistik + {item.tengkleng} porsi tengkleng</span>
                 </div>
               </div>
             </div>

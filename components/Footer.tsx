@@ -75,8 +75,8 @@ export default function Footer() {
           <h4 className="text-accent font-black mb-8 text-[10px] uppercase tracking-[0.4em]">Workshop</h4>
           <div className="space-y-5 text-[13px] font-medium">
             <p className="flex items-start gap-4">
-              <MapPin size={18} className="text-accent flex-shrink-0" />
-              Jl. Lesanpura No.17, RW No.RT.07, Kalibiru, Karangklesem, Purwokerto Selatan, Banyumas Regency, Central Java 53145
+              <MapPin size={18} className="text-accent flex-shrink-0" aria-hidden="true" />
+              <Link href="/kontak" className="hover:text-accent underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Jl. Lesanpura No. 17, Kalibiru, Karangklesem, Kec. Purwokerto Selatan, Kabupaten Banyumas, Jawa Tengah 53145</Link>
             </p>
             <p className="flex items-center gap-4">
               <Mail size={18} className="text-accent flex-shrink-0" />
