@@ -70,12 +70,15 @@ export default function PanduanPaketAqiqah() {
           <p>Tulis daftar keluarga, tetangga, kerabat, serta penerima sedekah. Pisahkan nasi box yang akan diantar dari makanan untuk tamu di rumah agar tidak dihitung dua kali. Misalnya, untuk 48 penerima dan 2 box cadangan, kebutuhan awalnya 50 box. Sesuaikan cadangan bila jumlah penerima belum pasti.</p>
           <h2>2. Hitung menu sesuai jumlah box</h2>
           <p>Farhan Aqiqah memiliki paket dengan pilihan sate dan tengkleng atau bistik dan tengkleng. Berikut contoh pembagian matematis menggunakan jumlah hidangan yang tercantum pada daftar paket Farhan. Ini bukan daftar harga baru atau jaminan isi nasi box; konfirmasikan pembagian dan pengemasan saat memesan.</p>
-          <table>
-            <thead><tr><th>Target box</th><th>Tusuk sate</th><th>Porsi tengkleng</th><th>Ilustrasi pembagian</th></tr></thead>
-            <tbody>{examples.map((item) => (
-              <tr key={item.box}><td>{item.box}</td><td>{item.sate}</td><td>{item.tengkleng}</td><td>5 tusuk + 1 porsi</td></tr>
-            ))}</tbody>
-          </table>
+          <div className="overflow-x-auto" role="region" aria-label="Contoh pembagian porsi olahan" tabIndex={0}>
+            <table className="min-w-[360px]">
+              <thead><tr><th scope="col">Target box</th><th scope="col">Tusuk sate</th><th scope="col">Porsi tengkleng</th><th scope="col">Ilustrasi pembagian</th></tr></thead>
+              <tbody>{examples.map((item) => (
+                <tr key={item.box}><td>{item.box}</td><td>{item.sate}</td><td>{item.tengkleng}</td><td>5 tusuk + 1 porsi</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <p>Ingin menghitung jumlah penerima yang berbeda? Coba <Link href="/aqiqah-purwokerto#simulasi-porsi">simulasi porsi aqiqah Farhan</Link> untuk membandingkan paket kambing dan olahan berdasarkan target Anda. Harga hasil simulasi belum menjadi total nasi box atau ongkir.</p>
           <p>Jika memilih bistik, hitung jumlah porsinya, bukan tusuk sate. Cek menu dan jumlah yang tersedia pada <Link href="/#paket">daftar harga paket aqiqah Farhan</Link>, lalu tanyakan apakah nasi box termasuk atau dihitung sebagai tambahan. Untuk memilih kambing dan ketentuan ibadah, konsultasikan kebutuhan keluarga sesuai tuntunan syariat.</p>
           <h2>3. Bedakan harga paket kambing dari nasi box</h2>
           <p>Harga kambing dan olahan, jumlah porsi, serta tambahan nasi box perlu dikonfirmasi bersama. Saat meminta penawaran, sebutkan jumlah box, menu, area dan tanggal pengiriman, serta apakah memerlukan sertifikat, dokumentasi, atau souvenir. Dengan begitu, perbandingan harga antarpaket lebih mudah dan tidak hanya didasarkan pada angka termurah.</p>
