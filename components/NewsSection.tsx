@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { formatDateWib } from "@/lib/date-wib";
 import { ArrowRight, Eye, Play } from "lucide-react";
 
 // 1. Update tipe data untuk menyertakan youtubeUrl
@@ -100,11 +101,7 @@ export default function NewsSection({ posts }: { posts: Post[] }) {
                     </h3>
                     
                     <p className="text-[11px] font-medium text-gray-400 uppercase tracking-tight">
-                      {new Date(post.publishedAt).toLocaleDateString('id-ID', {
-                        day: 'numeric',
-                        month: 'short',
-                        year: 'numeric'
-                      })}
+                      <time dateTime={post.publishedAt}>{formatDateWib(post.publishedAt)}</time>
                     </p>
                   </div>
                 </div>

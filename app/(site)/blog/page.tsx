@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { formatDateWib } from "@/lib/date-wib";
 import { Calendar, Star, ArrowRight, Clock, Play } from "lucide-react";
 import { client } from "@/sanity/lib/client"; 
 import { groq } from "next-sanity";
@@ -62,11 +63,7 @@ async function getBlogData(category?: string): Promise<BlogData> {
 }
 
 function formatDate(dateString: string) {
-  return new Date(dateString).toLocaleDateString("id-ID", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  return formatDateWib(dateString, { day: "numeric", month: "long", year: "numeric" });
 }
 
 // --- 4. HALAMAN UTAMA BLOG (ASYNC DENGAN PROMISE PARAMS) ---
@@ -170,9 +167,9 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
               <div className="lg:w-2/5 p-8 lg:p-12 flex flex-col justify-center">
                 <div className="flex items-center gap-3 text-gray-400 text-[10px] font-black uppercase tracking-widest mb-4">
-                  <span className="flex items-center gap-1"><Clock size={14} /> Baru Saja</span>
+                  <span className="flex items-center gap-1"><Clock size={14} /> Artikel terbaru</span>
                   <span>•</span>
-                  <span>{formatDate(featuredPost.publishedAt)}</span>
+                  <time dateTime={featuredPost.publishedAt}>{formatDate(featuredPost.publishedAt)}</time>
                 </div>
                 <h2 className="text-2xl lg:text-3xl font-black text-primary leading-tight mb-4 group-hover:text-accent transition-colors">
                   {featuredPost.title}
@@ -235,7 +232,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                       {post.title}
                     </h3>
                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-                      {formatDate(post.publishedAt)}
+                      <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
                     </p>
                   </div>
                 </Link>

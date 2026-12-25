@@ -1,10 +1,11 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { formatDateWib, formatTimeWib } from "@/lib/date-wib";
 import { notFound } from "next/navigation";
 import { 
-  Calendar, Eye, Facebook, Instagram, 
-  MessageCircle, User, ChevronRight, TrendingUp,
+  Calendar, Eye,
+  MessageCircle, User, ChevronRight,
   Clock, BookOpen
 } from "lucide-react";
 import { PortableText, PortableTextComponents } from "@portabletext/react";
@@ -231,12 +232,12 @@ export default async function BlogDetailPage({ params }: PageProps) {
             {/* MODIFIKASI: Pangkas radius info detail meta menjadi rounded-md */}
             <div className="flex items-center gap-3 text-white/70 bg-white/5 px-4 py-2.5 rounded-md border border-white/10">
               <Calendar size={14} className="text-accent" />
-              <span className="text-xs font-bold">
-                {new Date(post.publishedAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
+              <time dateTime={post.publishedAt} className="text-xs font-bold">
+                {formatDateWib(post.publishedAt)}
                 <span className="mx-2 opacity-30">|</span>
                 <Clock size={12} className="inline mr-1 mb-0.5 text-accent/70" />
-                {new Date(post.publishedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB
-              </span>
+                {formatTimeWib(post.publishedAt)} WIB
+              </time>
             </div>
 
             <div className="flex items-center gap-3 text-white/70 bg-white/5 px-4 py-2.5 rounded-md border border-white/10">
@@ -310,27 +311,13 @@ export default async function BlogDetailPage({ params }: PageProps) {
 
           {/* SIDEBAR */}
           <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-8">
-            {/* Widget: Ikuti Kami */}
+            {/* Kontak resmi: tampilkan hanya tujuan yang terverifikasi. */}
             <div className="p-6 rounded-md bg-gray-50 border border-gray-100">
-              <h4 className="text-xs font-black text-primary mb-6 uppercase tracking-widest border-b pb-4">Ikuti Kami</h4>
-              <div className="grid grid-cols-2 gap-3">
-                <Link href="#" className="flex flex-col items-center gap-2 py-6 rounded-md bg-white border border-gray-100 text-gray-400 hover:text-blue-600 transition-all group">
-                  <Facebook size={22} className="group-hover:scale-110" />
-                  <span className="text-[10px] font-black uppercase tracking-widest">Facebook</span>
-                </Link>
-                <Link href="#" className="flex flex-col items-center gap-2 py-6 rounded-md bg-white border border-gray-100 text-gray-400 hover:text-pink-600 transition-all group">
-                  <Instagram size={22} className="group-hover:scale-110" />
-                  <span className="text-[10px] font-black uppercase tracking-widest">Instagram</span>
-                </Link>
-                <Link href="#" className="flex flex-col items-center gap-2 py-6 rounded-md bg-white border border-gray-100 text-gray-400 hover:text-black transition-all group">
-                  <TrendingUp size={22} className="group-hover:scale-110" />
-                  <span className="text-[10px] font-black uppercase tracking-widest">TikTok</span>
-                </Link>
-                <Link href="https://wa.me/62895324383400" className="flex flex-col items-center gap-2 py-6 rounded-md bg-white border border-gray-100 text-gray-400 hover:text-green-600 transition-all group">
-                  <MessageCircle size={22} className="group-hover:scale-110" />
-                  <span className="text-[10px] font-black uppercase tracking-widest">WhatsApp</span>
-                </Link>
-              </div>
+              <h4 className="text-xs font-black text-primary mb-6 uppercase tracking-widest border-b pb-4">Hubungi Kami</h4>
+              <Link href="https://wa.me/62895324383400" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 px-4 py-4 rounded-md bg-white border border-gray-100 text-primary font-bold hover:text-green-700 transition-colors">
+                <MessageCircle size={22} aria-hidden="true" /> Konsultasi lewat WhatsApp
+              </Link>
+              <Link href="/kontak" className="block mt-3 text-center text-sm font-semibold text-primary underline">Lokasi dan jam workshop</Link>
             </div>
 
             {/* Widget: Terpopuler */}
@@ -346,7 +333,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
                       </div>
                       <h5 className="font-bold text-primary group-hover:text-accent transition-colors leading-snug text-sm line-clamp-3 mb-2">{pop.title}</h5>
                       <p className="text-[10px] font-bold text-gray-400 uppercase tracking-tight">
-                        {new Date(pop.publishedAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
+                        <time dateTime={pop.publishedAt}>{formatDateWib(pop.publishedAt, { day: "numeric", month: "short" })}</time>
                       </p>
                     </div>
                   </Link>
