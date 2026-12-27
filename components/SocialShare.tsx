@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { 
   Share2, Facebook, MessageCircle, 
   Send, Link2, Check 
@@ -12,14 +12,29 @@ interface SocialShareProps {
 }
 
 export default function SocialShare({ title, slug }: SocialShareProps) {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copying" | "copied" | "manual">("idle");
+  const copied = copyState === "copied";
   const shareUrl = `https://jasaqiqah.my.id/blog/${slug}`;
   const encodedTitle = encodeURIComponent(title);
 
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(shareUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  useEffect(() => {
+    if (!copied) return;
+    const timeout = window.setTimeout(() => setCopyState("idle"), 2000);
+    return () => window.clearTimeout(timeout);
+  }, [copied]);
+
+  const copyToClipboard = async () => {
+    setCopyState("copying");
+    try {
+      if (!navigator.clipboard?.writeText) {
+        setCopyState("manual");
+        return;
+      }
+      await navigator.clipboard.writeText(shareUrl);
+      setCopyState("copied");
+    } catch {
+      setCopyState("manual");
+    }
   };
 
   const shareLinks = [
@@ -74,7 +89,7 @@ export default function SocialShare({ title, slug }: SocialShareProps) {
         <div className="absolute top-1/2 -right-[6px] -translate-y-1/2 w-3 h-3 bg-white border-t border-r border-gray-100 rotate-45"></div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
         {shareLinks.map((link) => (
           <a
             key={link.name}
@@ -82,6 +97,7 @@ export default function SocialShare({ title, slug }: SocialShareProps) {
             target="_blank"
             rel="noopener noreferrer"
             title={`Bagikan ke ${link.name}`}
+            aria-label={`Bagikan ke ${link.name}`}
             className={`w-10 h-10 ${link.color} text-white flex items-center justify-center rounded-md hover:scale-110 hover:shadow-lg transition-all active:scale-95`}
           >
             {link.icon}
@@ -89,13 +105,29 @@ export default function SocialShare({ title, slug }: SocialShareProps) {
         ))}
 
         <button
+          type="button"
           onClick={copyToClipboard}
+          disabled={copyState === "copying"}
           title="Salin Tautan"
+          aria-label="Salin tautan artikel"
           className={`w-10 h-10 ${copied ? 'bg-green-500' : 'bg-black'} text-white flex items-center justify-center rounded-md hover:scale-110 hover:shadow-lg transition-all active:scale-95`}
         >
           {copied ? <Check size={18} /> : <Link2 size={18} />}
         </button>
       </div>
+      <p role="status" className={copyState === "manual" ? "w-full text-sm text-gray-700" : "sr-only"}>
+        {copied ? "Tautan berhasil disalin." : copyState === "manual" ? "Tidak dapat menyalin otomatis. Salin tautan secara manual di bawah." : ""}
+      </p>
+      {copyState === "manual" && (
+        <input
+          type="text"
+          aria-label="Tautan artikel untuk disalin"
+          className="w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700"
+          value={shareUrl}
+          readOnly
+          onFocus={(event) => event.currentTarget.select()}
+        />
+      )}
     </div>
   );
 }

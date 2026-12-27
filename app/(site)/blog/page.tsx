@@ -30,7 +30,7 @@ interface BlogData {
 }
 
 interface BlogPageProps {
-  searchParams: Promise<{ cat?: string }>;
+  searchParams: Promise<{ cat?: string | string[] }>;
 }
 
 // --- 2. HELPER YOUTUBE ---
@@ -70,7 +70,7 @@ function formatDate(dateString: string) {
 export default async function BlogPage({ searchParams }: BlogPageProps) {
   // SINKRONISASI NEXT.JS 15: Await searchParams sebelum membaca properti di dalamnya
   const resolvedSearchParams = await searchParams;
-  const currentCat = resolvedSearchParams.cat || "Semua";
+  const currentCat = typeof resolvedSearchParams.cat === "string" && resolvedSearchParams.cat ? resolvedSearchParams.cat : "Semua";
   
   const { posts, allCategories } = await getBlogData(currentCat);
   
@@ -115,7 +115,8 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           {categoriesList.map((cat, idx) => (
             <Link 
               key={idx}
-              href={`/blog?cat=${cat}`}
+              href={cat === "Semua" ? "/blog" : { pathname: "/blog", query: { cat } }}
+              aria-current={currentCat === cat ? "page" : undefined}
               className={`whitespace-nowrap px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 ${
                 currentCat === cat 
                 ? "bg-primary text-accent shadow-lg" 
