@@ -174,7 +174,9 @@ export default async function BlogDetailPage({ params }: PageProps) {
         image: post.mainImage ? urlFor(post.mainImage).url() : undefined,
         datePublished: post.publishedAt,
         dateModified: post._updatedAt || post.publishedAt,
-        author: { "@type": "Person", name: post.authorName || "Farhan Aqiqah" },
+        author: post.authorName
+          ? { "@type": "Person", name: post.authorName }
+          : { "@type": "Organization", name: "Farhan Aqiqah", url: "https://jasaqiqah.my.id" },
         publisher: {
           "@type": "Organization",
           name: "Farhan Aqiqah",
@@ -225,7 +227,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
               </div>
               <div>
                 <p className="text-[9px] font-black uppercase text-white/40 tracking-widest">Penulis</p>
-                <p className="text-sm font-bold text-white">{post.authorName || "Admin"}</p>
+                <p className="text-sm font-bold text-white">{post.authorName || "Farhan Aqiqah"}</p>
               </div>
             </div>
             
